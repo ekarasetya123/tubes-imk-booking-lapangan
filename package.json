@@ -1,0 +1,30 @@
+{
+  "name": "lapanganku",
+  "version": "1.0.0",
+  "description": "Aplikasi web lengkap untuk booking lapangan **futsal** dan **badminton** per jam, dibangun untuk Tugas Besar mata kuliah Interaksi Manusia dan Komputer (IMK).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ekarasetya123/tubes-imk-booking-lapangan.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ekarasetya123/tubes-imk-booking-lapangan/issues"
+  },
+  "homepage": "https://github.com/ekarasetya123/tubes-imk-booking-lapangan#readme",
+  "dependencies": {
+    "playwright": "^1.65.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}
