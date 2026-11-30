@@ -584,7 +584,7 @@ label.form-label {
 }
 .harga { font-size: 1.25rem; font-weight: 800; color: var(--warna-primer); font-family: var(--font-angka); }
 .jam-operasional { font-size: var(--skala-1); color: var(--warna-tekst-redup); display: flex; align-items: center; gap: 0.3rem; }
-.card-lapangan-body .btn-aksi { margin-top: var(--spasi-3); }
+.card-lapangan-body .btn-aksi { margin-top: auto; }
 
 /* -------------------------------------------------- LANGMENU 3 LANGKAH */
 .langkah-card {

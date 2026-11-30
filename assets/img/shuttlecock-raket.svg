@@ -1,4 +1,5 @@
-<!-- Ilustrasi shuttlecock (bulu tangkis) + raket kustom untuk LapanganKu -->
+<!-- Shuttlecock (bulu tangkis) + raket kustom untuk LapanganKu,
+     dengan motif garis lapangan di latar belakang. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-label="Shuttlecock dan raket badminton">
   <defs>
     <filter id="sksShadow" x="-20%" y="-20%" width="140%" height="140%">
@@ -9,6 +10,13 @@
       <stop offset="100%" stop-color="#c9751e"/>
     </linearGradient>
   </defs>
+  <!-- Motif garis lapangan di latar -->
+  <g stroke="#f28c28" stroke-width="2" opacity="0.35">
+    <line x1="20" y1="20" x2="20" y2="80" />
+    <line x1="80" y1="20" x2="80" y2="80" />
+    <line x1="20" y1="50" x2="80" y2="50" />
+    <line x1="20" y1="55" x2="80" y2="55" />
+  </g>
   <!-- Raket (di belakang) -->
   <path d="M 22 78 Q 22 40 55 30 L 62 34 Q 70 38 70 72 Q 70 90 55 80 Q 40 90 40 72 Q 28 62 22 78 Z" fill="url(#raketGrad)" stroke="#a16207" stroke-width="3" filter="url(#sksShadow)"/>
   <path d="M 50 38 Q 55 45 50 52 Q 45 45 50 38 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>

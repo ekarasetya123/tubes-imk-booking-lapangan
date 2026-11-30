@@ -99,7 +99,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="col-md-6 col-lg-3">
             <article class="card-lapangan h-100">
                 <div class="card-lapangan-visual lap-<?php echo e($l['jenis']); ?>">
-                    <img src="<?php echo BASE_URL; ?>/../assets/img/<?php echo $l['jenis'] === 'futsal' ? 'bola-sepak.svg' : 'shuttlecock-raket.svg'; ?>" alt="<?php echo ucfirst($l['jenis']); ?>" style="max-height: 44px; width: auto;">
+                    <img src="<?php echo BASE_URL; ?>/../assets/img/<?php echo $l['jenis'] === 'futsal' ? 'bola-sepak.svg' : 'shuttlecock-raket.svg'; ?>" alt="<?php echo ucfirst($l['jenis']); ?>" style="max-height: 120px; width: auto;">
                     <span class="badge-jenis"><?php echo e(ucfirst($l['jenis'])); ?></span>
                 </div>
                 <div class="card-lapangan-body">
