@@ -1,0 +1,488 @@
+{
+  "waktu": "2026-11-30T17:27:23.695Z",
+  "base": "http://localhost/lapanganku/public",
+  "ringkasan": {
+    "total": 68,
+    "lolos": 34,
+    "gagal": 16,
+    "peringatan": 18
+  },
+  "item": [
+    {
+      "nama": "[HOTLINK] Semua file PHP",
+      "status": "lolos",
+      "detail": "27 file diperiksa",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:23.885Z"
+    },
+    {
+      "nama": "[PHP -L] admin\\booking.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:24.535Z"
+    },
+    {
+      "nama": "[PHP -L] admin\\dashboard.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:25.179Z"
+    },
+    {
+      "nama": "[PHP -L] admin\\lapangan.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:25.923Z"
+    },
+    {
+      "nama": "[PHP -L] admin\\lapangan_form.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:26.541Z"
+    },
+    {
+      "nama": "[PHP -L] admin\\pengguna.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:27.200Z"
+    },
+    {
+      "nama": "[PHP -L] config.example.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:27.937Z"
+    },
+    {
+      "nama": "[PHP -L] config.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:28.638Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\auth.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:29.379Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\db.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:30.027Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\flash.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:30.706Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\footer.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:31.352Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\header.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:32.017Z"
+    },
+    {
+      "nama": "[PHP -L] includes\\helpers.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:32.676Z"
+    },
+    {
+      "nama": "[PHP -L] pemilik\\laporan.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:33.296Z"
+    },
+    {
+      "nama": "[PHP -L] penyewa\\booking_baru.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:33.975Z"
+    },
+    {
+      "nama": "[PHP -L] penyewa\\booking_detail.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:34.597Z"
+    },
+    {
+      "nama": "[PHP -L] penyewa\\dashboard.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:35.149Z"
+    },
+    {
+      "nama": "[PHP -L] penyewa\\profil.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:35.760Z"
+    },
+    {
+      "nama": "[PHP -L] penyewa\\riwayat.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:36.391Z"
+    },
+    {
+      "nama": "[PHP -L] public\\403.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:37.024Z"
+    },
+    {
+      "nama": "[PHP -L] public\\404.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:37.664Z"
+    },
+    {
+      "nama": "[PHP -L] public\\index.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:38.263Z"
+    },
+    {
+      "nama": "[PHP -L] public\\jadwal.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:38.956Z"
+    },
+    {
+      "nama": "[PHP -L] public\\login.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:39.648Z"
+    },
+    {
+      "nama": "[PHP -L] public\\logout.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:40.487Z"
+    },
+    {
+      "nama": "[PHP -L] public\\register.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:41.172Z"
+    },
+    {
+      "nama": "[PHP -L] tools\\reset_demo.php",
+      "status": "lolos",
+      "detail": "",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:42.118Z"
+    },
+    {
+      "nama": "[PHP -L] Semua file",
+      "status": "lolos",
+      "detail": "27 file diperiksa",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:42.118Z"
+    },
+    {
+      "nama": "[SCROLL] admin /../admin/lapangan.php",
+      "status": "lolos",
+      "detail": "scrollHeight: 895 -> 895 -> 895 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:27:56.456Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-4.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.508Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.510Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-5.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.514Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.515Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-6.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.518Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.519Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-7.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.542Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.543Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-1.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.548Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.548Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-2.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.560Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.560Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-8.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.698Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.698Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-3.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.699Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:01.699Z"
+    },
+    {
+      "nama": "[SCROLL] admin /../admin/booking.php",
+      "status": "lolos",
+      "detail": "scrollHeight: 5711 -> 5711 -> 5711 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:06.805Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-5.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.314Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.314Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-4.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.315Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.315Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-6.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.461Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.461Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-7.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.461Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.461Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-2.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.463Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.463Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-3.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.464Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.464Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-1.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.465Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.465Z"
+    },
+    {
+      "nama": "[RESPONSE 404] http://localhost/lapanganku/uploads/bukti/seed-bukti-8.jpg",
+      "status": "gagal",
+      "detail": "admin /../admin/booking.php",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.465Z"
+    },
+    {
+      "nama": "[KONSOL ERROR] admin /../admin/booking.php",
+      "status": "peringatan",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:11.466Z"
+    },
+    {
+      "nama": "[SCROLL] admin /../admin/booking.php",
+      "status": "lolos",
+      "detail": "scrollHeight: 1931 -> 1931 -> 1931 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:16.788Z"
+    },
+    {
+      "nama": "[SCROLL] admin /../admin/pengguna.php",
+      "status": "lolos",
+      "detail": "scrollHeight: 2037 -> 2037 -> 2037 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:25.982Z"
+    },
+    {
+      "nama": "[SCROLL] admin /../admin/pengguna.php",
+      "status": "lolos",
+      "detail": "scrollHeight: 768 -> 768 -> 768 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:32.463Z"
+    },
+    {
+      "nama": "[SCROLL] pemilik /../pemilik/laporan.php",
+      "status": "peringatan",
+      "detail": "scrollHeight: 3585 -> 5724 -> 7429 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:39.510Z"
+    },
+    {
+      "nama": "[SCROLL] pemilik /../pemilik/laporan.php",
+      "status": "peringatan",
+      "detail": "scrollHeight: 1546 -> 2879 -> 4057 px",
+      "bukti": "",
+      "waktu": "2026-11-30T17:28:47.936Z"
+    }
+  ]
+}
