@@ -134,7 +134,7 @@ require __DIR__ . '/../includes/header.php';
                                 <span class="chip-demo-label d-block text-muted small mb-2"><i class="bi bi-info-circle me-1"></i>Coba dengan:</span>
                                 <div class="d-flex gap-2 flex-wrap">
                                     <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-nama="Budi Santoso" data-email="penyewa@lapanganku.test" data-nohp="081234567890" data-password="Budi123!"
+                                            data-nama="Budi Santoso" data-email="budi@lapanganku.test" data-nohp="081234567890" data-password="Budi123!"
                                             onclick="isiAkunDemo(this)">
                                         <i class="bi bi-person me-1"></i>Penyewa
                                     </button>

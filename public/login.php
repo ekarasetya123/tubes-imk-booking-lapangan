@@ -128,7 +128,7 @@ require __DIR__ . '/../includes/header.php';
                                         <i class="bi bi-building me-1"></i>Pemilik
                                     </button>
                                     <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-email="penyewa@lapanganku.test" data-password="Budi123!" data-role="Penyewa"
+                                            data-email="budi@lapanganku.test" data-password="Budi123!" data-role="Penyewa"
                                             onclick="isiAkunDemo(this)">
                                         <i class="bi bi-person me-1"></i>Penyewa
                                     </button>
