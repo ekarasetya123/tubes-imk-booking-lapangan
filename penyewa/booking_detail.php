@@ -369,7 +369,7 @@ require __DIR__ . '/../includes/header.php';
 <script>
 /* Hitung mundur batas pembayaran */
 (function () {
-    var el = document.getElementById('hitung-mundur');
+    var el = document.getElementById('hitung-mundur-bayar');
     if (!el) { return; }
     var total = parseInt(el.getAttribute('data-detik'), 10) || 0;
     function fmt(s) {
