@@ -218,11 +218,12 @@ require __DIR__ . '/../includes/header.php';
 <div class="hari-strip mb-4" role="group" aria-label="Pilih tanggal">
     <?php foreach ($hariStrip as $h): ?>
     <a href="jadwal.php?lapangan=<?php echo $lapanganId; ?>&tanggal=<?php echo $h['tanggal']; ?>"
-       class="hari-chip <?php echo $h['tanggal'] === $tanggal ? 'aktif' : ''; ?>"
-       title="<?php echo e($h['nama_id']); ?>, <?php echo e($h['tanggal']); ?>"
+       class="hari-chip <?php echo $h['tanggal'] === $tanggal ? 'aktif' : ''; ?> <?php echo $h['ini'] ? 'hari-ini' : ''; ?>"
+       title="<?php echo e($h['nama_id']); ?>, <?php echo e($h['tanggal']); ?>"<?php echo $h['ini'] ? ' aria-label="Hari ini, ' . e($h['nama_id']) . ', ' . e($h['tanggal']) . '"' : ''; ?>"
        aria-current="<?php echo $h['tanggal'] === $tanggal ? 'page' : 'false'; ?>">
         <span class="hari-angka"><?php echo $h['angka']; ?></span>
         <span class="hari-nama"><?php echo e($h['nama_id']); ?></span>
+        <?php if ($h['ini']): ?><span class="hari-ini-badge" aria-hidden="true">hari ini</span><?php endif; ?>
     </a>
     <?php endforeach; ?>
 </div>

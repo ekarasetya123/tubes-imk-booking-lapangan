@@ -642,6 +642,15 @@ label.form-label {
   box-shadow: var(--bayangan-halus);
 }
 .hari-chip.aktif .hari-nama, .hari-chip.aktif .hari-tanggal { color: #fff; }
+.hari-ini-badge {
+  font-size: var(--skala-1);
+  background: var(--warna-aksen);
+  color: #fff;
+  border-radius: 6px;
+  padding: 0.05rem 0.4rem;
+  margin-top: 0.2rem;
+  font-weight: 800;
+}
 .hari-tanggal { font-weight: 800; font-size: 1.5rem; line-height: 1; font-family: var(--font-angka); }
 .hari-nama { font-size: var(--skala-1); text-transform: uppercase; letter-spacing: 0.06em; }
 
