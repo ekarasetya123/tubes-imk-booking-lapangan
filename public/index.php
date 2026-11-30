@@ -10,14 +10,6 @@ $lapanganAktif = db()->query(
     "SELECT * FROM lapangan WHERE status = 'aktif' ORDER BY jenis, nama"
 )->fetchAll();
 
-// Hitung statistik untuk panel ringkasan hero
-$totalLapangan = count($lapanganAktif);
-$hargaMulai = null;
-foreach ($lapanganAktif as $l) {
-    $h = (float)$l['harga_per_jam'];
-    if ($hargaMulai === null || $h < $hargaMulai) { $hargaMulai = $h; }
-}
-
 $title = 'Beranda';
 $active = 'beranda';
 $body_class = 'page-beranda';
@@ -42,19 +34,10 @@ require __DIR__ . '/../includes/header.php';
             </div>
             <div class="col-lg-5 d-none d-lg-block">
                 <div class="hero-card">
-                    <img src="<?php echo BASE_URL; ?>/../assets/img/illust-lapangan.svg" class="img-fluid rounded-3 mb-3" alt="Illustrasi lapangan futsal dan badminton" style="max-height: 120px;">
-                    <p class="hero-card-angka"><?php echo $totalLapangan; ?>+</p>
-                    <p class="hero-card-label">lapangan aktif siap dibooking hari ini</p>
-                    <?php if ($hargaMulai !== null): ?>
-                    <div class="hero-card-strip mt-3">
-                        <span><i class="bi bi-tag-fill lap-futsal" aria-hidden="true"></i> Harga mulai <?php echo rupiah($hargaMulai); ?> / jam</span>
-                        <span class="lap-futsal"><i class="bi bi-circle-fill lap-futsal" aria-hidden="true"></i> Futsal</span>
-                        <span class="lap-badminton"><i class="bi bi-circle-fill lap-badminton" aria-hidden="true"></i> Badminton</span>
-                    </div>
-                    <?php endif; ?>
+                    <img src="<?php echo BASE_URL; ?>/../assets/img/illust-hero.svg" class="img-fluid" alt="Ilustrasi lapangan futsal dan badminton" style="max-width: 100%; height: auto;">
                 </div>
                 <div class="mt-5">
-                    <h6 class="text-muted small mb-2">Contoh harga per jam</h6>
+                    <h6 class="text-muted small mb-2">Daftar Harga Lapangan</h6>
                     <div class="d-flex flex-wrap gap-2">
                         <?php foreach (array_slice($lapanganAktif, 0, 3) as $l): ?>
                         <span class="chip-lapangan" style="cursor:default;" title="<?php echo e($l['nama']); ?>">
@@ -62,6 +45,39 @@ require __DIR__ . '/../includes/header.php';
                             <?php echo e($l['nama']); ?> · <?php echo rupiah($l['harga_per_jam']); ?>/jam
                         </span>
                         <?php endforeach; ?>
+                    </div>
+                    <div class="mt-4 pt-3 border-top">
+                        <h6 class="text-muted small mb-2">Status Slot Hari Ini</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <?php
+                            $hariIni = date('Y-m-d');
+                            $jamSekarang = (int)date('H');
+                            foreach (array_slice($lapanganAktif, 0, 3) as $l):
+                                $tersedia = 0;
+                                $stmt = db()->prepare(
+                                    "SELECT jam_mulai FROM booking
+                                     WHERE lapangan_id = ? AND tanggal = ?
+                                       AND status IN ('menunggu_pembayaran','menunggu_verifikasi','dikonfirmasi')
+                                     ORDER BY jam_mulai LIMIT 1"
+                                );
+                                $stmt->execute([$l['id'], $hariIni]);
+                                $terisiJam = $stmt->fetchColumn();
+                                $adaTersedia = false;
+                                $buka = (int)substr($l['jam_buka'], 0, 2);
+                                $tutup = (int)substr($l['jam_tutup'], 0, 2);
+                                for ($j = $buka; $j < $tutup; $j++) {
+                                    if (!($hariIni === date('Y-m-d') && $j <= $jamSekarang) && $j !== (int)substr($terisiJam ?: '00:00', 0, 2)) {
+                                        $adaTersedia = true;
+                                        break;
+                                    }
+                                }
+                            ?>
+                            <span class="chip-lapangan" style="cursor:default;" title="<?php echo e($l['nama']); ?>">
+                                <span class="kotak-warna kotak-<?php echo $adaTersedia ? 'tersedia' : 'terisi'; ?>" aria-hidden="true"></span>
+                                <?php echo e($l['nama']); ?> · <?php echo $adaTersedia ? 'Tersedia' : 'Penuh'; ?>
+                            </span>
+                            <?php endforeach; ?>
+                        </div>
                     </div>
                 </div>
             </div>
