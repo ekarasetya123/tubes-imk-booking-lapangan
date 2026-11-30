@@ -4,6 +4,10 @@
  * Slot: hijau = tersedia, abu/merah = terisi, biru = dipilih.
  * Poles UI/UX: strip hari horizontal, chip lapangan, legenda slot,
  * panel total harga sticky (desktop) / bottom sheet (HP).
+ *
+ * Jika semua slot tanggal yang diminta sudah lewat/terisi, otomatis
+ * menampilkan hari berikutnya yang masih punya slot kosong, dengan
+ * keterangan jelas di halaman.
  */
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/helpers.php';
@@ -38,15 +42,21 @@ unset($h);
 
 // Pilihan dari query string
 $lapanganId = isset($_GET['lapangan']) ? (int)$_GET['lapangan'] : 0;
-$tanggal = $_GET['tanggal'] ?? date('Y-m-d');
-// Validasi tanggal: format benar, tidak lampau, maks 30 hari ke depan
-$ts = strtotime($tanggal);
+$tanggalDiinput = $_GET['tanggal'] ?? '';
 $minTanggal = date('Y-m-d');
 $maksTanggal = date('Y-m-d', strtotime('+30 days'));
-if (!$ts || $tanggal < $minTanggal || $tanggal > $maksTanggal) {
-    $tanggal = date('Y-m-d');
-    $ts = strtotime($tanggal);
+
+if ($tanggalDiinput !== '' && preg_match('/^\d{4}-\d{2}-\d{2}$/', $tanggalDiinput)) {
+    $tsCoba = strtotime($tanggalDiinput);
+    if ($tsCoba && $tanggalDiinput >= $minTanggal && $tanggalDiinput <= $maksTanggal) {
+        $tanggal = $tanggalDiinput;
+    } else {
+        $tanggal = $minTanggal;
+    }
+} else {
+    $tanggal = $minTanggal;
 }
+$ts = strtotime($tanggal);
 
 // Default ke lapangan aktif pertama jika tidak ada atau tidak valid
 $lapanganAktif = db()->query(
@@ -62,6 +72,67 @@ if (!$lapangan && $lapanganAktif) {
     $lapanganId = (int)$lapangan['id'];
 }
 
+/** Daftar jam yang masih tersedia (belum terisi, belum lewat) untuk tanggal & lapangan. */
+function jamTersedia(int $lapanganId, string $tanggal, int $jamBuka, int $jamTutup): array
+{
+    $slotTerisi = [];
+    $stmt = db()->prepare(
+        "SELECT jam_mulai, jam_selesai FROM booking
+         WHERE lapangan_id = ? AND tanggal = ?
+           AND status IN ('menunggu_pembayaran','menunggu_verifikasi','dikonfirmasi')
+         ORDER BY jam_mulai"
+    );
+    $stmt->execute([$lapanganId, $tanggal]);
+    foreach ($stmt->fetchAll() as $b) {
+        $mulai = (int)substr($b['jam_mulai'], 0, 2);
+        $selesai = (int)substr($b['jam_selesai'], 0, 2);
+        for ($j = $mulai; $j < $selesai; $j++) {
+            $slotTerisi[$j] = true;
+        }
+    }
+    $hariIni = date('Y-m-d');
+    $jamSekarang = (int)date('H');
+    $tersedia = [];
+    for ($j = $jamBuka; $j < $jamTutup; $j++) {
+        if (!isset($slotTerisi[$j]) && !($tanggal === $hariIni && $j <= $jamSekarang)) {
+            $tersedia[] = $j;
+        }
+    }
+    return $tersedia;
+}
+
+// Jika semua slot tanggal yang diminta sudah lewat/terisi, cari hari berikutnya yang masih kosong
+$tanggalDipindahkan = false;
+$keteranganPindahan = '';
+
+if ($lapangan) {
+    $buka = (int)substr($lapangan['jam_buka'], 0, 2);
+    $tutup = (int)substr($lapangan['jam_tutup'], 0, 2);
+
+    $tersedia = jamTersedia($lapanganId, $tanggal, $buka, $tutup);
+
+    if (empty($tersedia)) {
+        for ($i = 1; $i <= 30; $i++) {
+            $tglCoba = date('Y-m-d', strtotime("+$i days", $ts));
+            if ($tglCoba > $maksTanggal) {
+                break;
+            }
+            $tersediaCoba = jamTersedia($lapanganId, $tglCoba, $buka, $tutup);
+            if (!empty($tersediaCoba)) {
+                $tanggal = $tglCoba;
+                $ts = strtotime($tanggal);
+                $tanggalDipindahkan = true;
+                $keteranganPindahan = 'Semua slot pada tanggal sebelumnya sudah lewat atau terisi penuh. Kami menampilkan hari berikutnya yang masih memiliki slot kosong: <strong>' . e(format_tanggal($tanggal)) . '</strong>.';
+                $tersedia = $tersediaCoba;
+                break;
+            }
+        }
+        if (!$tanggalDipindahkan) {
+            $keteranganPindahan = 'Maaf, tidak ada slot kosong tersedia untuk lapangan ini dalam 30 hari ke depan.';
+        }
+    }
+}
+
 // Ambil booking aktif pada tanggal & lapangan terpilih
 $slotTerisi = [];
 if ($lapangan) {
@@ -69,7 +140,7 @@ if ($lapangan) {
         "SELECT jam_mulai, jam_selesai, status FROM booking
          WHERE lapangan_id = ? AND tanggal = ?
            AND status IN ('menunggu_pembayaran','menunggu_verifikasi','dikonfirmasi')
-         ORDER BY jam_mulai"
+           ORDER BY jam_mulai"
     );
     $stmt->execute([$lapanganId, $tanggal]);
     foreach ($stmt->fetchAll() as $b) {
@@ -102,6 +173,18 @@ require __DIR__ . '/../includes/header.php';
         <li class="breadcrumb-item active" aria-current="page">Jadwal</li>
     </ol>
 </nav>
+
+<?php if ($tanggalDipindahkan): ?>
+<div class="alert alert-info text-center mb-3" role="alert">
+    <?php echo $keteranganPindahan; ?>
+</div>
+<?php endif; ?>
+
+<?php if ($keteranganPindahan && !$tanggalDipindahkan): ?>
+<div class="alert alert-warning text-center mb-3" role="alert">
+    <?php echo $keteranganPindahan; ?>
+</div>
+<?php endif; ?>
 
 <h1 class="section-title mb-1">Jadwal Ketersediaan</h1>
 <p class="text-muted mb-4">Pilih tanggal dan lapangan, lalu klik slot hijau untuk memilih jam main (maksimal 3 jam berurutan). Total harga dihitung langsung.</p>

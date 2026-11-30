@@ -88,11 +88,11 @@ CREATE TABLE IF NOT EXISTS pembayaran (
 -- CATATAN: hash password di bawah dihasilkan dengan password_hash() saat instalasi
 -- (Admin123! / Pemilik123! / Budi123!). Lihat README bagian "Menghasilkan hash password".
 INSERT INTO users (nama, email, no_hp, password, role) VALUES
-('Administrator',     'admin@lapanganku.test',    '081234567890', '$2y$10$7.E6ACPdeksUsh.TBYiaweDFT1Vwz6HIBr7bqY11uCbH6KIt5OHOa', 'admin'),
-('Pemilik Lapangan', 'pemilik@lapanganku.test',  '081234567891', '$2y$10$ReghR4Dn7w7w31arF0Ieme5yJ74L1IIXH6KRfGeZNTPDAijzlRpVq', 'pemilik'),
-('Budi Santoso',      'budi@lapanganku.test',     '081234567892', '$2y$10$EQUnIQkFNSIY77f3/p9WY.hMisCdW.rxeRbJ4415c.jokuagm8NnW', 'penyewa'),
-('Siti Rahma',        'siti@lapanganku.test',     '081234567893', '$2y$10$EQUnIQkFNSIY77f3/p9WY.hMisCdW.rxeRbJ4415c.jokuagm8NnW', 'penyewa'),
-('Andi Pratama',      'andi@lapanganku.test',     '081234567894', '$2y$10$EQUnIQkFNSIY77f3/p9WY.hMisCdW.rxeRbJ4415c.jokuagm8NnW', 'penyewa');
+('Administrator',     'admin@lapanganku.test',    '081234567890', '$2y$10$3TVgF97c9vfjNBrAqRKy.ewW5IHNYUaLWxDEvuDDRhUdwLbBV1oF.', 'admin'),
+('Pemilik Lapangan', 'pemilik@lapanganku.test',  '081234567891', '$2y$10$jFsfe26RI85H9CrIKNwUw.xKFhvd4.OKluPe2yuPxtu3oVH8LoeH.', 'pemilik'),
+('Budi Santoso',      'budi@lapanganku.test',     '081234567892', '$2y$10$dHNqGfWiYJp.qGH8ppQE6Ot6j15hC2NCoVKYx6N6DcNMZZTPEt0MO', 'penyewa'),
+('Siti Rahma',        'siti@lapanganku.test',     '081234567893', '$2y$10$dHNqGfWiYJp.qGH8ppQE6Ot6j15hC2NCoVKYx6N6DcNMZZTPEt0MO', 'penyewa'),
+('Andi Pratama',      'andi@lapanganku.test',     '081234567894', '$2y$10$dHNqGfWiYJp.qGH8ppQE6Ot6j15hC2NCoVKYx6N6DcNMZZTPEt0MO', 'penyewa');
 
 INSERT INTO lapangan (nama, jenis, deskripsi, harga_per_jam, jam_buka, jam_tutup, status) VALUES
 ('Lapangan Futsal A — Rumput Sintetis', 'futsal', 'Lapangan futsal indoor dengan rumput sintetis FIFA quality, lampu LED terang, kapasitas 10 pemain.', 150000.00, '08:00:00', '22:00:00', 'aktif'),
