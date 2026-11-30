@@ -137,7 +137,7 @@ require __DIR__ . '/../includes/header.php';
 
 <script>
 (function () {
-    var el = document.getElementById('hitungMundurTerdekat');
+    var el = document.getElementById('hitung-mundur-terdekat');
     if (!el) { return; }
     var total = parseInt(el.getAttribute('data-detik'), 10) || 0;
     function fmt(s) {
