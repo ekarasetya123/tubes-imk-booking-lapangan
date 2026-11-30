@@ -152,7 +152,11 @@ require __DIR__ . '/../includes/header.php';
         <div class="card border-0 shadow-sm mb-4">
             <div class="card-body p-4">
                 <h3 class="h6 card-subtitle mb-3">Pendapatan per Hari</h3>
-                <canvas id="grafikPendapatan" height="220"></canvas>
+                <!-- Wadah grafik dengan tinggi tetap agar tidak bereaksi
+                     saat ditimpa ulang (Chart.js responsive + maintainAspectRatio false) -->
+                <div class="grafik-wadah" style="position:relative; height:300px; width:100%;">
+                    <canvas id="grafikPendapatan"></canvas>
+                </div>
             </div>
         </div>
         <div class="small text-muted text-center mt-2">
@@ -226,6 +230,7 @@ document.addEventListener('DOMContentLoaded', function () {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            animation: { duration: 0 }, // hindari animasi/resize berulang saat render ulang
             plugins: {
                 legend: { display: false },
                 tooltip: {
@@ -246,4 +251,19 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <style>
 .bg-krem { background: var(--warna-bg-netral); }
+
+/* Print: grafik tetap tinggi, elemen interaktif disembunyikan,
+   cetak laporan maksimal 2 halaman A4. */
+@media print {
+    .navbar-lapanganku, .footer-lapanganku, .btn, .toast-lapanganku,
+    .breadcrumb, .filtri-laporan, .sticky-top {
+        display: none !important;
+    }
+    body { background: #fff; font-size: 11pt; }
+    .card { box-shadow: none !important; border: 1px solid #000 !important; }
+    .grafik-wadah { height: 260px !important; position: relative !important; }
+    canvas#grafikPendapatan { height: 260px !important; width: 100% !important; }
+    .page-break { page-break-before: always; }
+    @page { size: A4; margin: 15mm; }
+}
 </style>
