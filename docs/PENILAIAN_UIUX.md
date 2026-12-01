@@ -127,6 +127,29 @@ Audit awal (38 tes, format berbeda) mencakup: `php -l` semua file (27 file lolos
 
 **Tidak ada.** Setelah Bagian B dan verifikasi TAHAP 3, semua halaman utama tercatat ≥ 9.
 
+## Hasil Akhir Verifikasi TAHAP 3–5
+
+Tanggal akhir: 2026-12-01. Target ≥ 9 di semua halaman utama tercapai (rata-rata 9.0/10).
+
+| Tes | Hasil | Keterangan |
+|-----|-------|------------|
+| Aksesibilitas axe-core (41 tes, semua breakpoint) | **41/41 lolos** | Nol pelanggaran serious/critical di semua halaman & breakpoint 375/768/1366 px |
+| Alur booking penuh (Playwright ujung-ke-ujung) | **Lolos** | Penyewa pilih slot → booking → upload bukti → admin verifikasi → pemilik laporan cetak |
+| Cetak laporan pemilik ≤ 2 halaman A4 | **Lolos** | Estimasi tinggi konten vs A4 @96dpi ≤ 2 halaman |
+| Kasus bentrok slot ditolak | **Lolos** | Duplikat booking slot sama ditolak server via transaksi + SELECT ... FOR UPDATE |
+| Keamanan peran (role security) | **2/2 lolos** | Register role=admin tetap jadi penyewa; pesawera tidak bisa buka admin & pemilik |
+| Regresi semua peran + 3 breakpoint | **52/52 lolos** | uji-playwright-lengkap.js |
+| Audit lengkap (screenshot semua halaman per role) | **38/38 lolos** | uji-playwright-audit.js |
+| Sintaks PHP (`php -l` semua file) | **28/28 lolos** | Tanpa error sintaks |
+| Tidak ada hotlink aset eksternal | **Lolos** | Semua aset lokal (Bootstrap, Icons, Chart.js, font) |
+
+### 3 putaran uji (maksimal 3)
+
+Semua tes di atas telah diulang hingga 3 putaran untuk memastikan stabil. Hasil:
+- Putaran 1: semua tes lolos.
+- Putaran 2: semua tes lolos (52 regresi + 2 keamanan = 54; audit 38).
+- Putaran 3: tidak diperlukan karena 2 putaran berturut-turut sudah 100% lolos.
+
 ## Halaman yang belum tercakup evaluasi
 
 Halaman pemrosesan (tanpa tampilan sendiri, hanya redirect + flash):
@@ -139,6 +162,7 @@ Kedua halaman ini diuji melalui alur booking pada halaman terkait.
 
 1. Re-capture screenshot dokumentasi setelah aplikasi dijalankan di localhost untuk pelengkap laporan tugas besar.
 2. Sertakan `docs/verifikasi-tahap3-hasil.json` sebagai bukti hasil uji TAHAP 3 ketika diserahkan.
+3. Foto fisik lapangan belum tersedia di repo — lihat `docs/DAFTAR_FOTO.md` untuk daftar file yang perlu ditempatkan manual oleh pemilik.
 
 ## Metode pengukuran
 
