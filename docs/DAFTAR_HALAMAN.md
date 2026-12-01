@@ -56,4 +56,8 @@ Format: `LK-YYYYMMDD-XXXX` (XXXX = urutan 4 digit).
 
 ---
 
+### Catatan Verifikasi TAHAP 3 (2026-12-01)
+
+Semua 13 halaman di atas teruji aksesibilitas axe-core TAHAP 3 (41/41 tes lolos, nol pelanggaran serious/critical di breakpoint 375/768/1366 px). Alur booking utama (jadwal → detail → upload bukti → admin verifikasi → laporan pemilik cetak) dan kasus bentrok slot teruji interaktif via Playwright, semua lolos. Cetak `pemilik/laporan.php` verifikasi ≤ 2 halaman A4. Alat uji dev-time saja, gitignored, tidak di-commit.
+
 *Dokumentasi untuk Tugas Besar IMK — LapanganKu*

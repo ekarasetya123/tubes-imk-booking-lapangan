@@ -6,9 +6,10 @@ Aplikasi web lengkap untuk booking lapangan **futsal** dan **badminton** per jam
 
 - **Backend:** PHP native 8.x (prosedural/terstruktur), PDO + prepared statements, tanpa framework.
 - **Database:** MySQL / MariaDB, charset `utf8mb4`, engine InnoDB.
-- **Frontend:** HTML5, CSS3, JavaScript vanilla, Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Chart.js 4.4.1 — semuanya **LOKAL** di `assets/vendor/` (tidak ada hotlink ke CDN).
+- **Frontend:** HTML5, CSS3, JavaScript vanilla, Bootstrap 5.3.3, Bootstrap Icons 1.11.3, Chart.js 4.4.1 — semuanya **LOKAL** di `assets/vendor/` (tidak ada hotlink ke CDN). Target WCAG AA kontras, target sentuh ≥44px, `:focus-visible`, skip-to-content, ARIA.
 - **Server lokal:** XAMPP (Apache + MySQL), folder `htdocs/lapanganku/`.
-- **Dilarang:** Composer, npm, build step, library eksternal yang perlu instalasi. Aplikasi jalan langsung setelah folder disalin ke `htdocs` dan database diimport.
+- **Alat uji (dev-time saja, tidak di-commit, tidak bagian aplikasi):** Playwright 1.65.1 + `@axe-core/playwright` di `node_modules/` dan `tools/` untuk verifikasi aksesibilitas & alur interaktif TAHAP 3 (gitignored: `node_modules/`, `package-lock.json`, `tools/`, `test-results/`). **Aplikasi sendiri tidak memerlukan Composer, npm, atau build step.**
+- **Dilarang:** Composer, npm, build step, library eksternal yang perlu instalasi untuk menjalankan aplikasi. Aplikasi jalan langsung setelah folder disalin ke `htdocs` dan database diimport.
 
 ## Fitur Utama
 
@@ -90,6 +91,14 @@ Hasil self-evaluasi UI/UX terdapat di `docs/PENILAIAN_UIUX.md`:
 - **Hasil:** semua 16 halaman utama tercatat ≥9; skors rata-rata 9.0/10.
 - **Halaman < 9:** tidak ada — tidak perlu iterasi tambahan untuk memenuhi ambang 9.
 - **Rekomendasi lanjutan:** audit aksesibilitas otomatis (axe/Lighthouse), uji interaktif Playwright lebih lengkap, re-capture screenshot dokumentasi.
+
+### Hasil Verifikasi TAHAP 3 (Playwright + axe-core, 2026-12-01)
+
+- **Aksesibilitas axe-core:** 41/41 tes lolos, **nol pelanggaran serious/critical** di semua halaman & breakpoint 375/768/1366 px (berkas bukti: `docs/verifikasi-tahap3-hasil.json`).
+- **Alur booking penuh (Playwright):** login penyewa → pilih slot → booking → upload bukti → logout → admin verifikasi → logout → pemilik laporan cetak, **lolos**.
+- **Cetak laporan pemilik ≤ 2 halaman A4:** estimasi tinggi konten vs A4 (@96dpi), **lolos**.
+- **Kasus bentrok slot:** duplikat booking slot sama ditolak server, **lolos**.
+- **Perbaikan TAHAP 3:** input `jam_dipihin` dipindah ke dalam form booking; tombol search (+aria-label) di riwayat & admin/booking; kontras `.hari-ini-badge` dan `.badge-jenis` diubah ke `var(--warna-primer)`; `aria-label` chip hari ini dihapus agar mencakup teks visual; underline + kontras link teks login/register.
 
 
 ## Prasyarat Sistem

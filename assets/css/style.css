@@ -568,7 +568,7 @@ label.form-label {
 .badge-jenis {
   position: absolute; top: 12px; left: 12px;
   font-size: var(--skala-1); font-weight: 800; letter-spacing: 0.08em;
-  background: rgba(0,0,0,0.25); color: #fff;
+  background: var(--warna-primer); color: #fff;
   padding: 0.25rem 0.65rem; border-radius: 6px;
 }
 .card-lapangan-body {
@@ -583,6 +583,13 @@ label.form-label {
   border-top: 1px solid var(--warna-primer-border);
 }
 .harga { font-size: 1.25rem; font-weight: 800; color: var(--warna-primer); font-family: var(--font-angka); }
+
+/* Aksesibilitas: link dalam blok teks harus discernible (underline) & kontras vs teki sekitar ≥3:1 */
+.text-center.mt-4.mb-0.small a,
+.mt-4.mb-0 > a {
+  text-decoration: underline;
+  color: var(--warna-primer-gelap) !important;
+}
 .jam-operasional { font-size: var(--skala-1); color: var(--warna-tekst-redup); display: flex; align-items: center; gap: 0.3rem; }
 .card-lapangan-body .btn-aksi { margin-top: auto; }
 
@@ -644,7 +651,7 @@ label.form-label {
 .hari-chip.aktif .hari-nama, .hari-chip.aktif .hari-tanggal { color: #fff; }
 .hari-ini-badge {
   font-size: var(--skala-1);
-  background: var(--warna-aksen);
+  background: var(--warna-primer);
   color: #fff;
   border-radius: 6px;
   padding: 0.05rem 0.4rem;

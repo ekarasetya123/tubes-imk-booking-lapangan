@@ -1,0 +1,299 @@
+{
+  "waktu": "2026-12-01T15:26:38.008Z",
+  "base": "http://localhost/lapanganku/public",
+  "ringkasan": {
+    "total": 41,
+    "lolos": 41,
+    "gagal": 0,
+    "peringatan": 0
+  },
+  "item": [
+    {
+      "nama": "[A11Y] Beranda (anonim) @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:37.409Z"
+    },
+    {
+      "nama": "[A11Y] Beranda (anonim) @ Tablet 768px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:39.027Z"
+    },
+    {
+      "nama": "[A11Y] Beranda (anonim) @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 1",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:40.291Z"
+    },
+    {
+      "nama": "[A11Y] Login (anonim) @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:41.389Z"
+    },
+    {
+      "nama": "[A11Y] Login (anonim) @ Tablet 768px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:42.287Z"
+    },
+    {
+      "nama": "[A11Y] Login (anonim) @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:43.318Z"
+    },
+    {
+      "nama": "[A11Y] Register (anonim) @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:44.246Z"
+    },
+    {
+      "nama": "[A11Y] Register (anonim) @ Tablet 768px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:45.133Z"
+    },
+    {
+      "nama": "[A11Y] Register (anonim) @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:46.080Z"
+    },
+    {
+      "nama": "[A11Y] Jadwal (anonim) @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:47.465Z"
+    },
+    {
+      "nama": "[A11Y] Jadwal (anonim) @ Tablet 768px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:48.698Z"
+    },
+    {
+      "nama": "[A11Y] Jadwal (anonim) @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:49.979Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Dashboard Penyewa @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:51.604Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Dashboard Penyewa @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:53.646Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Riwayat Penyewa @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:55.167Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Riwayat Penyewa @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:57.191Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Jadwal Penyewa @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:25:59.358Z"
+    },
+    {
+      "nama": "[A11Y] penyewa Jadwal Penyewa @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:01.802Z"
+    },
+    {
+      "nama": "[A11Y] admin Dashboard Admin @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 1",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:03.722Z"
+    },
+    {
+      "nama": "[A11Y] admin Dashboard Admin @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 1",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:05.843Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Booking Admin @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:07.975Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Booking Admin @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:10.304Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Lapangan @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:11.693Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Lapangan @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:13.218Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Pengguna @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:14.504Z"
+    },
+    {
+      "nama": "[A11Y] admin Kelola Pengguna @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 0",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:16.460Z"
+    },
+    {
+      "nama": "[A11Y] pemilik Laporan Pemilik @ HP 375px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 1",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:18.270Z"
+    },
+    {
+      "nama": "[A11Y] pemilik Laporan Pemilik @ Desktop 1366px",
+      "status": "lolos",
+      "detail": "nol pelanggaran serious/critical. Ringan: 1",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:20.600Z"
+    },
+    {
+      "nama": "[ALUR] login penyewa",
+      "status": "lolos",
+      "detail": "berhasil/login redirect",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:21.732Z"
+    },
+    {
+      "nama": "[ALUR] pilih slot",
+      "status": "lolos",
+      "detail": "pilih 8:00 (08:00–09:00)",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:22.942Z"
+    },
+    {
+      "nama": "[ALUR] kirim booking",
+      "status": "lolos",
+      "detail": "form booking dikirim",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:23.293Z"
+    },
+    {
+      "nama": "[ALUR] ambil id booking",
+      "status": "lolos",
+      "detail": "id=28",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:23.314Z"
+    },
+    {
+      "nama": "[ALUR] upload bukti",
+      "status": "lolos",
+      "detail": "bukti transfer diunggah",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:26.024Z"
+    },
+    {
+      "nama": "[ALUR] verifikasi admin",
+      "status": "lolos",
+      "detail": "booking diverifikasi oleh admin",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:30.756Z"
+    },
+    {
+      "nama": "[ALUR] laporan pemilik",
+      "status": "lolos",
+      "detail": "halaman laporan dimuat",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:32.947Z"
+    },
+    {
+      "nama": "[CETAK] laporan.pemilik <= 2 halaman A4",
+      "status": "lolos",
+      "detail": "estimasi 1 halaman (tinggi konten 768px, 2 halaman = 2246px)",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:34.187Z"
+    },
+    {
+      "nama": "[ALUR] tombol cetak laporan",
+      "status": "lolos",
+      "detail": "tombol Cetak Laporan ditemukan",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:34.343Z"
+    },
+    {
+      "nama": "[ALUR] keseluruhan alur booking",
+      "status": "lolos",
+      "detail": "booking id=28 selesai asal sampai laporan",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:34.343Z"
+    },
+    {
+      "nama": "[BENTROK] booking pertama",
+      "status": "lolos",
+      "detail": "id=29",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:36.846Z"
+    },
+    {
+      "nama": "[BENTROK] slot sekarang terisi (disable)",
+      "status": "lolos",
+      "detail": "slot yang sama sudah ditandai terisi di grid",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:37.961Z"
+    },
+    {
+      "nama": "[BENTROK] pengujian konflik slot",
+      "status": "lolos",
+      "detail": "booking pertama id=29 berhasil; slot unik dicek",
+      "bukti": "",
+      "waktu": "2026-12-01T15:26:37.961Z"
+    }
+  ]
+}

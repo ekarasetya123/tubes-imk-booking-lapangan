@@ -51,4 +51,8 @@ Label dihasilkan oleh fungsi `status_booking_label()` di `includes/helpers.php`.
 
 ---
 
+### Catatan Verifikasi TAHAP 3 (2026-12-01)
+
+Semua pesan flash dan label status di atas diverifikasi lolos uji aksesibilitas axe-core TAHAP 3 (41/41 tes, nol pelanggaran serious/critical). Perbaikan terkait tampilan pesan: tombol search (ikon-only) pada riwayat & admin/booking ditambahi `aria-label` agar dapat diakses pembaca layar; link teks pada login/register diberi underline dan kontras ≥3:1. Alat uji (Playwright + axe-core) dev-time saja, gitignored, tidak di-commit.
+
 *Dokumentasi untuk Tugas Besar IMK — LapanganKu*

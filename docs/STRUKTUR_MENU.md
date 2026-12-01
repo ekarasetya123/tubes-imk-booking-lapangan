@@ -52,3 +52,12 @@ Admin memverifikasi penolakan bukti transfer melalui `admin/booking.php`; pemili
 ---
 
 *Dokumentasi untuk Tugas Besar IMK — LapanganKu*
+
+---
+### Catatan Verifikasi TAHAP 3 (2026-12-01)
+
+- Uji aksesibilitas axe-core (Playwright + @axe-core/playwright) 41/41 tes lolos, nol pelanggaran serious/critical di semua halaman & breakpoint 375/768/1366 px (bukti: `docs/verifikasi-tahap3-hasil.json`).
+- Perbaikan UI/UX TAHAP 3: input `jam_dipilih` dipindah ke dalam `<form id="form-slot">` pada `public/jadwal.php` (POST kirim jam, booking tidak lagi gagal redirect); tombol search pada `penyewa/riwayat.php` dan `admin/booking.php` ditambahi `aria-label`; kontras `.hari-ini-badge` dan `.badge-jenis` diubah ke `var(--warna-primer)`; `aria-label` chip hari ini dihapus agar accessible name mencakup teks visual; underline + kontras link teks pada `public/login.php` dan `public/register.php`.
+- Alur booking penuh (Penyewa → Upload Bukti → Admin Verifikasi → Pemilik Laporan Cetak) dan kasus bentrok slot ditolak teruji interaktif via Playwright, semua lolos.
+- Cetak `pemilik/laporan.php` ≤ 2 halaman A4 (estimasi tinggi konten vs A4 @96dpi), lolos.
+- Alat uji (Playwright, axe-core, `node_modules/`, `package-lock.json`, `tools/`, `test-results/`) hanya untuk development TAHAP 3, **gitignored**, tidak bagian aplikasi dan tidak di-commit.

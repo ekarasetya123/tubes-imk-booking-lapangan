@@ -118,4 +118,8 @@ stateDiagram-v2
 
 ---
 
+### Catatan Verifikasi TAHAP 3 (2026-12-01)
+
+Diagram alur booking di atas teruji interaktif via Playwright TAHAP 3: login penyewa → pilih slot → buat booking → unggah bukti → admin verifikasi → pemilik laporan cetak, serta kasus bentrok slot ditolak, semua lolos. Aksesibilitas setiap halaman dalam alur diverifikasi axe-core (41/41 tes lolos, nol serious/critical). Alat uji (Playwright + axe-core) dev-time saja, gitignored, tidak di-commit.
+
 *Dokumentasi untuk Tugas Besar IMK — LapanganKu*
