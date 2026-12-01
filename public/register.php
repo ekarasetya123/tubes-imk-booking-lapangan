@@ -73,9 +73,9 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="auth-shell">
     <div class="auth-grid">
-        <!-- Kolom ilustrasi (hanya desktop) -->
+        <!-- Kolom foto (hanya desktop) -->
         <div class="auth-ilustrasi d-none d-lg-flex flex-column justify-content-center align-items-center text-center p-4 p-lg-5">
-            <img src="<?php echo BASE_URL; ?>/../assets/img/illust-auth.svg" class="auth-img img-fluid" alt="Ilustrasi masuk dan daftar akun" style="max-width: 320px; height: auto;">
+            <div class="foto-fallback foto-auth" role="img" aria-label="Foto lapangan olahraga"></div>
             <h2 class="h4 mt-4 mb-0">Daftar gratis, booking kapan saja.</h2>
             <p class="text-muted small mt-2">Hanya untuk penyewa lapangan futsal &amp; badminton.</p>
         </div>
@@ -129,18 +129,6 @@ require __DIR__ . '/../includes/header.php';
                                 <?php if (isset($errors['konfirmasi'])): ?><div class="invalid-feedback" id="konfirmasi-error"><?php echo e($errors['konfirmasi']); ?></div><?php endif; ?>
                             </div>
 
-                            <!-- Tiga chip demo untuk mengisi form otomatis -->
-                            <div class="mb-3">
-                                <span class="chip-demo-label d-block text-muted small mb-2"><i class="bi bi-info-circle me-1"></i>Coba dengan:</span>
-                                <div class="d-flex gap-2 flex-wrap">
-                                    <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-nama="Budi Santoso" data-email="budi@lapanganku.test" data-nohp="081234567890" data-password="Budi123!"
-                                            onclick="isiAkunDemo(this)">
-                                        <i class="bi bi-person me-1"></i>Penyewa
-                                    </button>
-                                </div>
-                            </div>
-
                             <button type="submit" class="btn btn-aksi w-100 mt-2" id="btn-daftar">
                                 <span class="btn-teks">Daftar Sekarang</span>
                                 <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
@@ -164,26 +152,6 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-
-<script>
-/* Isi form registrasi dengan akun demo penyewa saat chip demo diklik */
-function isiAkunDemo(btn) {
-    var nama = btn.getAttribute('data-nama');
-    var email = btn.getAttribute('data-email');
-    var noHp = btn.getAttribute('data-nohp');
-    var pw = btn.getAttribute('data-password');
-    var inputNama = document.getElementById('nama');
-    var inputEmail = document.getElementById('email');
-    var inputNoHp = document.getElementById('no_hp');
-    var inputPw = document.getElementById('password');
-    var inputKonf = document.getElementById('konfirmasi_password');
-    if (inputNama) { inputNama.value = nama; inputNama.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (inputEmail) { inputEmail.value = email; inputEmail.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (inputNoHp) { inputNoHp.value = noHp; inputNoHp.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (inputPw) { inputPw.value = pw; inputPw.dispatchEvent(new Event('input', { bubbles: true })); }
-    if (inputKonf) { inputKonf.value = pw; inputKonf.dispatchEvent(new Event('input', { bubbles: true })); }
-}
-</script>
 <style>
 .auth-shell {
   min-height: 100vh;

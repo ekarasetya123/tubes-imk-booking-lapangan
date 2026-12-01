@@ -106,4 +106,23 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  /* ---------- Fallback foto fisik rusak ---------- */
+  window.fallbackFoto = function (img) {
+    try { img.onerror = null; img.src = ''; } catch (e) {}
+    var wrap = img.parentElement;
+    if (!wrap) return;
+    var jenis = wrap.classList.contains('lap-badminton') ? 'badminton' : 'futsal';
+    var gradien = jenis === 'badminton'
+      ? 'linear-gradient(135deg, var(--warna-aksen), var(--warna-aksen-gelap))'
+      : 'linear-gradient(135deg, var(--warna-primer), var(--warna-primer-gelap))';
+    var label = jenis === 'badminton' ? 'Lapangan Badminton' : 'Lapangan Futsal';
+    var div = document.createElement('div');
+    div.className = 'foto-fallback foto-fisik-fallback';
+    div.setAttribute('role', 'img');
+    div.setAttribute('aria-label', 'Foto ' + label);
+    div.style.background = gradien;
+    div.innerHTML = '<span class="foto-fallback-label">' + label + '</span>';
+    wrap.replaceChild(div, img);
+  };
+
 });

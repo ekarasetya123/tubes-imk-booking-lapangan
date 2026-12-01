@@ -33,8 +33,8 @@ require __DIR__ . '/../includes/header.php';
                 </div>
             </div>
             <div class="col-lg-5 d-none d-lg-block">
-                <div class="hero-card">
-                    <img src="<?php echo BASE_URL; ?>/../assets/img/illust-hero.svg" class="img-fluid" alt="Ilustrasi lapangan futsal dan badminton" style="max-width: 100%; height: auto;">
+                <div class="hero-foto">
+                    <div class="foto-fallback foto-hero" role="img" aria-label="Foto lapangan olahraga"></div>
                 </div>
                 <div class="mt-5">
                     <h6 class="text-muted small mb-2">Daftar Harga Lapangan</h6>
@@ -99,7 +99,7 @@ require __DIR__ . '/../includes/header.php';
         <div class="col-md-6 col-lg-3">
             <article class="card-lapangan h-100">
                 <div class="card-lapangan-visual lap-<?php echo e($l['jenis']); ?>">
-                    <img src="<?php echo BASE_URL; ?>/../assets/img/<?php echo $l['jenis'] === 'futsal' ? 'bola-sepak.svg' : 'shuttlecock-raket.svg'; ?>" alt="<?php echo ucfirst($l['jenis']); ?>" style="max-height: 120px; width: auto;">
+                    <?php echo foto_lapangan($l); ?>
                     <span class="badge-jenis"><?php echo e(ucfirst($l['jenis'])); ?></span>
                 </div>
                 <div class="card-lapangan-body">

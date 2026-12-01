@@ -42,7 +42,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
+        // --- Pembatasan percobaan login (rate-limit sederhana via sesi) ---
+        // 5 percobaan gagal berturut-turut untuk email yang sama mengunci
+        // login selama 5 menit (tidak perlu tabel baru).
+        $emailNorm = strtolower((string) $email);
+        if (!isset($_SESSION['login_kesalahan'][$emailNorm])) {
+            $_SESSION['login_kesalahan'][$emailNorm] = ['hitung' => 0, 'kunci_sampai' => 0];
+        }
+        $kunciSesi = &$_SESSION['login_kesalahan'][$emailNorm];
+        $sekarang = time();
+
+        if ($kunciSesi['kunci_sampai'] > $sekarang) {
+            $sisa = (int) ceil(($kunciSesi['kunci_sampai'] - $sekarang) / 60);
+            set_flash('danger', 'Terlalu banyak percobaan masuk. Coba lagi dalam ' . max(1, $sisa) . ' menit.');
+            redirect(BASE_URL . '/login.php' . ($kembali ? '?kembali=' . urlencode($kembali) : ''));
+        }
+
         if (attempt_login($email, $password)) {
+            unset($_SESSION['login_kesalahan'][$emailNorm]);
             set_flash('success', 'Selamat datang kembali, ' . current_user()['nama'] . '!');
             if ($kembali && str_starts_with($kembali, '/')) {
                 redirect(BASE_URL . $kembali);
@@ -53,7 +70,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     : '/../penyewa/dashboard.php');
             redirect(BASE_URL . $tujuan);
         }
-        $errors['form'] = 'Email atau kata sandi salah. Periksa kembali data Anda.';
+        // Gagal: tambah hitung, kunci jika mencapai 5 percobaan berturut-turut
+        $kunciSesi['hitung']++;
+        if ($kunciSesi['hitung'] >= 5) {
+            $kunciSesi['kunci_sampai'] = $sekarang + 5 * 60;
+            set_flash('danger', 'Terlalu banyak percobaan masuk. Coba lagi dalam 5 menit.');
+        } else {
+            set_flash('danger', 'Email atau kata sandi salah.');
+        }
+        redirect(BASE_URL . '/login.php' . ($kembali ? '?kembali=' . urlencode($kembali) : ''));
     }
 }
 
@@ -65,9 +90,9 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="auth-shell">
     <div class="auth-grid">
-        <!-- Kolom ilustrasi (hanya desktop) -->
+        <!-- Kolom foto (hanya desktop) -->
         <div class="auth-ilustrasi d-none d-lg-flex flex-column justify-content-center align-items-center text-center p-4 p-lg-5">
-            <img src="<?php echo BASE_URL; ?>/../assets/img/illust-auth.svg" class="auth-img img-fluid" alt="Ilustrasi masuk dan daftar akun" style="max-width: 320px; height: auto;">
+            <div class="foto-fallback foto-auth" role="img" aria-label="Foto lapangan olahraga"></div>
             <h2 class="h4 mt-4 mb-0">Main dengan mudah, booking dalam beberapa klik.</h2>
             <p class="text-muted small mt-2">Lapangan futsal &amp; badminton siap dipesan.</p>
         </div>
@@ -113,28 +138,6 @@ require __DIR__ . '/../includes/header.php';
                                 <?php endif; ?>
                             </div>
 
-                            <!-- Tiga chip demo untuk mengisi form otomatis -->
-                            <div class="mb-3">
-                                <span class="chip-demo-label d-block text-muted small mb-2"><i class="bi bi-info-circle me-1"></i>Cepat masuk:</span>
-                                <div class="d-flex gap-2 flex-wrap">
-                                    <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-email="admin@lapanganku.test" data-password="Admin123!" data-role="Admin"
-                                            onclick="isiAkunDemo(this)">
-                                        <i class="bi bi-person-badge me-1"></i>Admin
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-email="pemilik@lapanganku.test" data-password="Pemilik123!" data-role="Pemilik"
-                                            onclick="isiAkunDemo(this)">
-                                        <i class="bi bi-building me-1"></i>Pemilik
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-outline-akun flex-fill"
-                                            data-email="budi@lapanganku.test" data-password="Budi123!" data-role="Penyewa"
-                                            onclick="isiAkunDemo(this)">
-                                        <i class="bi bi-person me-1"></i>Penyewa
-                                    </button>
-                                </div>
-                            </div>
-
                             <button type="submit" class="btn btn-aksi w-100 mt-2" id="btn-login">
                                 <span class="btn-teks">Masuk</span>
                                 <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
@@ -158,24 +161,6 @@ require __DIR__ . '/../includes/header.php';
 </div>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
-
-<script>
-/* Isi form login dengan akun demo saat chip demo diklik */
-function isiAkunDemo(btn) {
-    var email = btn.getAttribute('data-email');
-    var pw = btn.getAttribute('data-password');
-    var inputEmail = document.getElementById('email');
-    var inputPw = document.getElementById('password');
-    if (inputEmail) {
-        inputEmail.value = email;
-        inputEmail.dispatchEvent(new Event('input', { bubbles: true }));
-    }
-    if (inputPw) {
-        inputPw.value = pw;
-        inputPw.focus();
-    }
-}
-</script>
 <style>
 .auth-shell {
   min-height: 100vh;

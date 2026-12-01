@@ -538,6 +538,33 @@ label.form-label {
 }
 .hero-actions .btn-aksi { margin-right: var(--spasi-2); }
 
+/* Foto fallback (tekstur garis lapangan) — dipakai saat foto fisik belum
+   tersedia. Pastikan teks di atas foto ≥ 4.5:1 melalui overlay gradien. */
+.foto-fallback {
+  width: 100%; height: 220px; border-radius: 12px;
+  background-size: cover; background-position: center;
+  position: relative; overflow: hidden; display: grid; place-items: center;
+}
+.foto-fallback.foto-hero { height: 320px; border-radius: 20px; }
+.foto-fallback-label {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 55%, rgba(0,0,0,0.55) 100%);
+  display: grid; place-items: center; text-align: center;
+  color: #fff; font-weight: 700; padding: var(--spasi-4);
+  font-size: clamp(1.1rem, 3vw, 1.5rem); letter-spacing: 0.05em;
+  pointer-events: none; z-index: 2;
+}
+.foto-lapangan { width: 100%; height: 170px; object-fit: cover; border-radius: 12px 12px 0 0; display:block; }
+.foto-fisik { display:block; width:100%; height:100%; object-fit:cover; }
+.foto-fallback-label,
+.foto-fallback[role="img"] { color:#fff; }
+
+.foto-auth { width: 320px; height: 200px; border-radius: 16px; }
+
+@media (max-width: 991.98px) {
+  .foto-auth { width: 240px; height: 150px; }
+}
+
 /* -------------------------------------------------- KARTU LAPANGAN (beranda) */
 .card-lapangan {
   border: none;
