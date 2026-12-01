@@ -76,8 +76,12 @@ async function auditTautan(page, halaman, label) {
     if (!href) continue;
     if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
     try {
-      const res = await page.request.fetch(href.startsWith('http') ? href : new URL(href, BASE).href, { method: 'HEAD' }).catch(async () => {
-        return page.request.fetch(href.startsWith('http') ? href : new URL(href, BASE).href, { method: 'GET' });
+      // Resolve relative URL terhadap URL halaman saat ini (seperti browser),
+      // bukan terhadap BASE secara mentah, agar href "jadwal.php?..." tidak
+      // menjadi ".../public/jadwal.php" (404 palsu).
+      const abs = new URL(href, page.url()).href;
+      const res = await page.request.fetch(abs, { method: 'HEAD' }).catch(async () => {
+        return page.request.fetch(abs, { method: 'GET' });
       });
       if (res.status() >= 400) {
         cat(`[TAUTAN RUSAK ${res.status()}] ${href}`, 'gagal', `${label} -> ${halaman}`);
