@@ -34,7 +34,9 @@ require __DIR__ . '/../includes/header.php';
             </div>
             <div class="col-lg-5 d-none d-lg-block">
                 <div class="hero-foto">
-                    <div class="foto-fallback foto-hero" role="img" aria-label="Foto lapangan olahraga"></div>
+                    <div class="foto-fallback foto-hero" role="img" aria-label="Foto lapangan olahraga">
+                        <span class="foto-fallback-label">Lapangan Olahraga</span>
+                    </div>
                 </div>
                 <div class="mt-5">
                     <h6 class="text-muted small mb-2">Daftar Harga Lapangan</h6>

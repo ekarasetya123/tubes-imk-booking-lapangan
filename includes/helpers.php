@@ -27,7 +27,7 @@ function format_tanggal(string $tanggal): string
     if (!$ts) {
         return $tanggal;
     }
-    $d = date('d', $ts);
+    $d = (int) date('d', $ts); // tanpa nol di depan: "3 Des 2026", bukan "03 Des 2026"
     $m = $bulan[date('m', $ts)] ?? date('m', $ts);
     return $d . ' ' . $m . ' ' . date('Y', $ts);
 }

@@ -164,6 +164,7 @@ if ($lapangan) {
 
 $title = 'Jadwal Lapangan';
 $active = 'jadwal';
+$body_class = 'page-jadwal';
 require __DIR__ . '/../includes/header.php';
 ?>
 
@@ -239,53 +240,58 @@ require __DIR__ . '/../includes/header.php';
     <?php endforeach; ?>
 </div>
 
-<section aria-labelledby="judul-grid">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <h2 id="judul-grid" class="h5 mb-0">
-            <?php echo e($lapangan['nama']); ?> — <?php echo format_tanggal($tanggal); ?>
-        </h2>
-        <div class="legenda d-flex flex-wrap gap-3 small">
-            <span><span class="kotak-warna kotak-tersedia" aria-hidden="true"></span> Tersedia</span>
-            <span><span class="kotak-warna kotak-terisi" aria-hidden="true"></span> Terisi</span>
-            <span><span class="kotak-warna kotak-dipilih" aria-hidden="true"></span> Dipilih</span>
-            <span class="text-muted"><span class="kotak-warna" style="background:#e7a79a" aria-hidden="true"></span> Lewat</span>
+<section aria-labelledby="judul-grid" class="jadwal-layout">
+    <div class="jadwal-grid-slot">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <h2 id="judul-grid" class="h5 mb-0">
+                <?php echo e($lapangan['nama']); ?> — <?php echo format_tanggal($tanggal); ?>
+            </h2>
+            <div class="legenda d-flex flex-wrap gap-3 small">
+                <span><span class="kotak-warna kotak-tersedia" aria-hidden="true"></span> Tersedia</span>
+                <span><span class="kotak-warna kotak-terisi" aria-hidden="true"></span> Terisi</span>
+                <span><span class="kotak-warna kotak-dipilih" aria-hidden="true"></span> Dipilih</span>
+                <span class="text-muted"><span class="kotak-warna" style="background:#e7a79a" aria-hidden="true"></span> Lewat</span>
+            </div>
         </div>
+
+        <form method="post" action="<?php echo BASE_URL; ?>/../penyewa/booking_baru.php" id="form-slot" data-harga="<?php echo e($lapangan['harga_per_jam']); ?>">
+            <?php echo csrf_field(); ?>
+            <input type="hidden" name="lapangan_id" value="<?php echo (int)$lapangan['id']; ?>">
+            <input type="hidden" name="tanggal" value="<?php echo e($tanggal); ?>">
+            <div class="slot-grid" role="group" aria-label="Pilih slot jam untuk booking">
+                <?php foreach ($slotJam as $j):
+                    $label = sprintf('%02d:00–%02d:00', $j, $j + 1);
+                    $terisi = isset($slotTerisi[$j]);
+                    $sudahLewat = ($tanggal === date('Y-m-d')) && ($j <= (int)date('H'));
+                ?>
+                <button type="button"
+                        class="slot <?php echo $terisi ? 'slot-terisi' : 'slot-tersedia'; ?> <?php echo $sudahLewat && !$terisi ? 'slot-lewat' : ''; ?>"
+                        data-jam="<?php echo $j; ?>"
+                        <?php echo ($terisi || $sudahLewat) ? 'disabled' : ''; ?>
+                        aria-pressed="false"
+                        title="<?php echo $terisi ? 'Sudah dipesan' : ($sudahLewat ? 'Jam sudah lewat' : $label); ?>">
+                    <span class="slot-jam"><?php echo $label; ?></span>
+                    <span class="slot-status">
+                        <?php if ($terisi): ?>
+                            <i class="bi bi-x-circle-fill" aria-hidden="true"></i> Terisi
+                        <?php elseif ($sudahLewat): ?>
+                            <i class="bi bi-clock-history" aria-hidden="true"></i> Lewat
+                        <?php else: ?>
+                            <i class="bi bi-check-circle" aria-hidden="true"></i> Tersedia
+                        <?php endif; ?>
+                    </span>
+                </button>
+                <?php endforeach; ?>
+            </div>
+            <input type="hidden" name="jam_dipilih" id="jam-dipilih" value="">
+            <div class="jadwal-slot-bantu mt-3 small text-muted">
+                Pilih 1 sampai 3 slot hijau berurutan. Klik kembali pada slot untuk membatalkan pilihan.
+            </div>
+        </form>
     </div>
 
-    <form method="post" action="<?php echo BASE_URL; ?>/../penyewa/booking_baru.php" id="form-slot" data-harga="<?php echo e($lapangan['harga_per_jam']); ?>">
-        <?php echo csrf_field(); ?>
-        <input type="hidden" name="lapangan_id" value="<?php echo (int)$lapangan['id']; ?>">
-        <input type="hidden" name="tanggal" value="<?php echo e($tanggal); ?>">
-        <div class="slot-grid" role="group" aria-label="Pilih slot jam untuk booking">
-            <?php foreach ($slotJam as $j):
-                $label = sprintf('%02d:00–%02d:00', $j, $j + 1);
-                $terisi = isset($slotTerisi[$j]);
-                $sudahLewat = ($tanggal === date('Y-m-d')) && ($j <= (int)date('H'));
-            ?>
-            <button type="button"
-                    class="slot <?php echo $terisi ? 'slot-terisi' : 'slot-tersedia'; ?> <?php echo $sudahLewat && !$terisi ? 'slot-lewat' : ''; ?>"
-                    data-jam="<?php echo $j; ?>"
-                    <?php echo ($terisi || $sudahLewat) ? 'disabled' : ''; ?>
-                    aria-pressed="false"
-                    title="<?php echo $terisi ? 'Sudah dipesan' : ($sudahLewat ? 'Jam sudah lewat' : $label); ?>">
-                <span class="slot-jam"><?php echo $label; ?></span>
-                <span class="slot-status">
-                    <?php if ($terisi): ?>
-                        <i class="bi bi-x-circle-fill" aria-hidden="true"></i> Terisi
-                    <?php elseif ($sudahLewat): ?>
-                        <i class="bi bi-clock-history" aria-hidden="true"></i> Lewat
-                    <?php else: ?>
-                        <i class="bi bi-check-circle" aria-hidden="true"></i> Tersedia
-                    <?php endif; ?>
-                </span>
-            </button>
-            <?php endforeach; ?>
-        </div>
-        <input type="hidden" name="jam_dipilih" id="jam-dipilih" value="">
-    </form>
-
-    <!-- RINGKASAN PILIHAN (bottom sheet di HP, sticky di desktop) -->
-    <div class="ringkasan-pilihan mt-3 panel-total-bottom" id="ringkasan-pilihan" aria-live="polite">
+    <!-- RINGKASAN PILIHAN (sticky di desktop, bottom sheet di HP) -->
+    <div class="jadwal-ringkasan panel-total-sticky panel-total-bottom" id="ringkasan-pilihan" aria-live="polite">
         <div class="card ringkasan-card">
             <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div>
@@ -300,6 +306,7 @@ require __DIR__ . '/../includes/header.php';
             <button type="submit" form="form-slot" class="btn btn-aksi btn-lg w-100 mt-3" id="btn-booking" disabled>
                 <i class="bi bi-arrow-right-circle me-2"></i>Booking Sekarang
             </button>
+            <p class="mb-0 mt-2 small text-muted">Pilih setidaknya satu jam sebelum tombol booking aktif.</p>
         </div>
     </div>
 </section>

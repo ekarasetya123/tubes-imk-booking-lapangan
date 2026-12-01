@@ -44,6 +44,7 @@
 
   /* Teks */
   --warna-tekst:       #2b3a33;   /* gelap hijau-abu, bukan hitam kemas */
+  --warna-on-dark:     #ffffff;   /* teks di atas latar gelap (WCAG AA ≥ 4.5:1) */
   --warna-tekst-redup: #5c6b62;   /* WCAG AA ≥ 4.5:1 di atas #fbf8f2 */
   --warna-tekst-moreRedup:#8a9990;
   --warna-tekst-terang:#ffffff;
@@ -783,6 +784,55 @@ label.form-label {
 @keyframes naikPanel {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
+}
+
+/* -------------------------------------------------- LAYOUT JADWAL (TAHAP 1) */
+.page-jadwal .jadwal-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spasi-6);
+}
+.page-jadwal .jadwal-grid-slot { min-width: 0; }
+.page-jadwal .jadwal-slot-bantu {
+  margin-top: var(--spasi-3);
+  display: block;
+}
+.page-jadwal .jadwal-slot-bantu small { color: var(--warna-tekst-redup); }
+/* Konten jadwal perlu padding-bottom agar tidak tertutup bottom sheet di HP */
+.page-jadwal .container { padding-bottom: calc(var(--spasi-8) + 80px); }
+@media (min-width: 992px) {
+  .page-jadwal .jadwal-layout {
+    grid-template-columns: 1fr 320px;
+    gap: var(--spasi-8);
+  }
+  .page-jadwal .jadwal-ringkasan.panel-total-sticky {
+    position: sticky;
+    top: 100px;
+  }
+  .page-jadwal .jadwal-ringkasan.panel-total-bottom {
+    position: static;
+    box-shadow: none;
+    border: none;
+    padding: var(--spasi-5);
+    margin-bottom: 0;
+    display: block;
+  }
+  .page-jadwal .container { padding-bottom: var(--spasi-8); }
+}
+
+/* Tombol disabled: kontras teks ≥ 4.5:1 pada latar gelap */
+.btn-aksi:disabled {
+  background: var(--warna-primer-gelap) !important;
+  color: #d7eede !important;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.85;
+}
+.btn-outline-aksi:disabled {
+  border-color: #b7d8cc !important;
+  color: #7a968a !important;
+  cursor: not-allowed;
 }
 
 /* -------------------------------------------------- DROPZONE BUKTI */
