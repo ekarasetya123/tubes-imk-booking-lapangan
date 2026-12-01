@@ -549,7 +549,7 @@ label.form-label {
 .foto-fallback.foto-hero { height: 320px; border-radius: 20px; }
 .foto-fallback-label {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 55%, rgba(0,0,0,0.55) 100%);
+  background: rgba(0,0,0,0.75);
   display: grid; place-items: center; text-align: center;
   color: #fff; font-weight: 700; padding: var(--spasi-4);
   font-size: clamp(1.1rem, 3vw, 1.5rem); letter-spacing: 0.05em;
@@ -833,6 +833,18 @@ label.form-label {
   border-color: #b7d8cc !important;
   color: #7a968a !important;
   cursor: not-allowed;
+}
+
+/* Hero: tombol outline di atas gradasi hijau gelap — border & teks putih agar tidak redup & kontras bagus */
+.hero-lapanganku .btn-outline-aksi {
+  color: #fff !important;
+  border-color: #fff !important;
+  background: transparent !important;
+}
+.hero-lapanganku .btn-outline-aksi:hover:not(:disabled) {
+  background: rgba(255,255,255,0.15) !important;
+  color: #fff !important;
+  border-color: #fff !important;
 }
 
 /* -------------------------------------------------- DROPZONE BUKTI */
