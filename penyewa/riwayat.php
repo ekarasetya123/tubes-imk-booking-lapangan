@@ -85,7 +85,7 @@ require __DIR__ . '/../includes/header.php';
         <label for="q" class="form-label">Cari kode atau nama lapangan</label>
         <div class="input-group">
             <input type="text" id="q" name="q" class="form-control" placeholder="contoh: LK-20260101-0001" value="<?php echo e($q); ?>">
-            <button class="btn btn-outline-aksi" type="submit"><i class="bi bi-search"></i></button>
+            <button class="btn btn-outline-aksi" type="submit" aria-label="Cari riwayat booking"><i class="bi bi-search" aria-hidden="true"></i></button>
         </div>
     </div>
 </form>

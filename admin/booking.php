@@ -178,7 +178,7 @@ require __DIR__ . '/../includes/header.php';
         <label class="form-label">&nbsp;</label>
         <div class="input-group">
             <input type="text" name="q" class="form-control" placeholder="Cari kode / nama" value="<?php echo e($q); ?>">
-            <button class="btn btn-outline-aksi" type="submit"><i class="bi bi-search"></i></button>
+            <button class="btn btn-outline-aksi" type="submit" aria-label="Cari data booking"><i class="bi bi-search" aria-hidden="true"></i></button>
         </div>
     </div>
 </form>
