@@ -698,25 +698,28 @@ label.form-label {
   border-radius: 12px;
   border: 2px solid var(--warna-primer-border);
   background: #fff;
+  color: var(--warna-tekst) !important;   /* teks hitam-hijau jelas, sama sekali tidak putih/redux di latar putih */
   cursor: pointer;
   font-size: var(--skala-2);
   font-weight: 700;
   transition: var(--transisi-sedang);
 }
-.chip-lapangan:hover { border-color: var(--warna-primer); background: var(--warna-primer-tint); }
+.chip-lapangan:hover { border-color: var(--warna-primer); background: var(--warna-primer-tint); color: var(--warna-tekst) !important; }
 .chip-lapangan.aktif {
   background: var(--warna-primer);
-  color: #fff;
+  color: #fff !important;
   border-color: var(--warna-primer);
   box-shadow: var(--bayangan-halus);
 }
+.chip-lapangan .kotak-warna { margin-right: 0.5rem; }
 .kotak-warna {
-  width: 10px; height: 10px; border-radius: 3px;
+  width: 12px; height: 12px; border-radius: 3px;
   display: inline-block; vertical-align: middle;
+  flex-shrink: 0;
 }
-.kotak-tersedia { background: var(--warna-primer); }
-.kotak-terisi { background: #b4c1b9; }
-.kotak-dipilih { background: var(--warna-aksen); }
+.kotak-tersedia { background: var(--warna-primer); }      /* #0e7c5b — hijau tua, kontras bagus dengan teks putih di samping */
+.kotak-terisi { background: #b4c1b9; }                     /* abu-abu terang, teks di samping tetap hitam-hijau, tidak ada teks di dalam kotak ini */
+.kotak-dipilih { background: var(--warna-aksen); }         /* #f28c28 — oranye */
 
 /* -------------------------------------------------- SLOT GRID (jadwal) */
 .slot-grid {
