@@ -180,6 +180,20 @@ andi@lapanganku.test / Budi123! | Penyewa
 - Pengecekan batas bayar 2 jam dijalankan di awal setiap request halaman terkait (tidak menggunakan cron).
 - Email akun demo digunakan domain `.test` hanya untuk keperluan tugas kampus (tidak dikonfirmasi lewat email nyata).
 
+## Foto Lapangan (TAHAP 2 — letakkan manual oleh pemilik)
+
+Aplikasi siap menampilkan foto fisik, tetapi **tidak ada foto sungguhan di repo** (alat pembuat gambar tidak tersedia dan pembuatan ilustrasi dilarang). Pemilik menempatkan file JPG secara manual di `assets/img/foto/` sesuai daftar di `docs/DAFTAR_FOTO.md`:
+
+| File | Digunakan di |
+|------|--------------|
+| `hero.jpg` | Hero beranda (`public/index.php`) |
+| `lapangan-1.jpg` … `lapangan-4.jpg` | Kartu lapangan id 1–4 |
+| `futsal-default.jpg`, `badminton-default.jpg` | Fallback per jenis jika foto spesifik belum ada |
+
+Aturan foto: hanya **Unsplash / Pexels / Pixabay** lisensi bebas komersial tanpa wajib atribusi, format **JPG** maksimal **2 MB**. Dilarang Google Images / Bing Images. Jika foto belum tersedia, **fallback gradien** otomatis menampilkan teks jenis lapangan — tidak ada gambar rusak.
+
+File SVG lama (`illust-*.svg`, `bola-sepak.svg`, `shuttlecock-raket.svg`) masih ada di `assets/img/` tetapi **sudah tidak dirujuk oleh kode**; boleh dihapus atau ditinggalkan.
+
 ## Verifikasi yang Telah Dilakukan
 
 - `php -l` pada **semua file `.php`** → tidak ada error sintaks.
