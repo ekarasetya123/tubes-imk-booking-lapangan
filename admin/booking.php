@@ -381,6 +381,14 @@ require __DIR__ . '/../includes/header.php';
   if (!toastContainer) return;
 
   function tampilkanToast(pesan, tipo) {
+    // Hapus toast lama sebelum menambah yang baru, agar tidak menumpuk
+    // dan tidak menyebabkan layout shift (kedip) di layar.
+    toastContainer.querySelectorAll('.toast').forEach(function (t) {
+      var instance = bootstrap.Toast.getInstance(t);
+      if (instance) { instance.hide(); }
+      t.remove();
+    });
+
     var el = document.createElement('div');
     el.className = 'toast align-items-center text-bg-' + (tipo === 'success' ? 'success' : tipo === 'danger' ? 'danger' : 'warning') + ' border-0';
     el.setAttribute('role', 'alert');
@@ -463,9 +471,8 @@ require __DIR__ . '/../includes/header.php';
                 }
               }
 
-              // Highlight baris agar visibly berubah
-              row.classList.add('table-' + kelas);
-              setTimeout(function () { row.classList.remove('table-' + kelas); }, 1200);
+              // Baris diupdate dengan badge baru — tidak ada highlight berkedip
+              // yang menyebabkan layar terlihat kedip-kedip.
             }
           }
         } else if (gagal) {
