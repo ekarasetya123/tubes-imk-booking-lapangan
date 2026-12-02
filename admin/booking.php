@@ -13,6 +13,10 @@ auto_batalkan_lewat_batas_bayar();
 
 // Verifikasi atau tolak pembayaran (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
+    $action   = $_POST['action'] ?? '';
+    $bookingId = (int)($_POST['booking_id'] ?? 0);
+
     if (!csrf_verify($_POST['csrf_token'] ?? null)) {
         if ($isAjax) {
             header('Content-Type: application/json');
@@ -23,9 +27,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         set_flash('danger', 'Sesi tidak valid. Silakan coba lagi.');
         redirect(BASE_URL . '/../admin/booking.php');
     }
-    $action   = $_POST['action'] ?? '';
-    $bookingId = (int)($_POST['booking_id'] ?? 0);
-    $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
 
     // Ambil booking
     $stmt = db()->prepare('SELECT * FROM booking WHERE id = ? LIMIT 1');
