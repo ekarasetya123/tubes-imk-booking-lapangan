@@ -14,6 +14,12 @@ auto_batalkan_lewat_batas_bayar();
 // Verifikasi atau tolak pembayaran (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if (!csrf_verify($_POST['csrf_token'] ?? null)) {
+        if ($isAjax) {
+            header('Content-Type: application/json');
+            http_response_code(400);
+            echo json_encode(['status' => 'danger', 'message' => 'Sesi tidak valid. Silakan muat ulang halaman lalu coba lagi.']);
+            exit;
+        }
         set_flash('danger', 'Sesi tidak valid. Silakan coba lagi.');
         redirect(BASE_URL . '/../admin/booking.php');
     }

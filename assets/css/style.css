@@ -549,6 +549,15 @@ label.form-label {
   box-shadow: var(--bayangan-angkat);
 }
 
+/* Hero info — kanan foto: Daftar Harga & Status Slot */
+.hero-info { margin-top: var(--spasi-6); }
+.hero-info .chip-group { flex-wrap: wrap; gap: var(--spasi-2); margin-bottom: var(--spasi-3); }
+.hero-info h6 { font-size: var(--skala-1); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (max-width: 991.98px) {
+  .hero-img { height: 220px; border-radius: 16px; margin-bottom: var(--spasi-4); }
+  .hero-info { margin-top: var(--spasi-4); }
+}
+
 /* Foto fallback (tekstur garis lapangan) — dipakai saat foto fisik belum
    tersedia. Pastikan teks di atas foto ≥ 4.5:1 melalui overlay gradien. */
 .foto-fallback {
