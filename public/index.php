@@ -34,9 +34,10 @@ require __DIR__ . '/../includes/header.php';
             </div>
             <div class="col-lg-5 d-none d-lg-block">
                 <div class="hero-foto">
-                    <div class="foto-fallback foto-hero" role="img" aria-label="Foto lapangan olahraga">
-                        <span class="foto-fallback-label">Lapangan Olahraga</span>
-                    </div>
+                    <img src="<?php echo BASE_URL; ?>/../assets/img/foto/hero.jpg"
+                         alt="Foto lapangan olahraga"
+                         class="foto-fisik foto-hero" loading="lazy"
+                         onerror="this.parentElement.innerHTML='<div class=\"foto-fallback foto-hero\" role=\"img\" aria-label=\"Foto lapangan olahraga\"><span class=\"foto-fallback-label\">Lapangan Olahraga</span></div>';">
                 </div>
                 <div class="mt-5">
                     <h6 class="text-muted small mb-2">Daftar Harga Lapangan</h6>

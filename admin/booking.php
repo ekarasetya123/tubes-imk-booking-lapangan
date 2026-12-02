@@ -19,19 +19,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     }
     $action   = $_POST['action'] ?? '';
     $bookingId = (int)($_POST['booking_id'] ?? 0);
+    $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] === 'XMLHttpRequest';
 
     // Ambil booking
     $stmt = db()->prepare('SELECT * FROM booking WHERE id = ? LIMIT 1');
     $stmt->execute([$bookingId]);
     $booking = $stmt->fetch();
     if (!$booking) {
+        if ($isAjax) {
+            header('Content-Type: application/json');
+            http_response_code(404);
+            echo json_encode(['status' => 'danger', 'message' => 'Data booking tidak ditemukan.']);
+            exit;
+        }
         set_flash('danger', 'Data booking tidak ditemukan.');
         redirect(BASE_URL . '/../admin/booking.php');
     }
 
+    $pesan = '';
+    $tipe = 'danger';
+
     if ($action === 'verifikasi') {
         if ($booking['status'] !== 'menunggu_verifikasi') {
-            set_flash('warning', 'Hanya booking yang menunggu verifikasi yang dapat diverifikasi.');
+            $tipe = 'warning';
+            $pesan = 'Hanya booking yang menunggu verifikasi yang dapat diverifikasi.';
         } else {
             try {
                 db()->beginTransaction();
@@ -41,18 +52,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $stmtP = db()->prepare("UPDATE pembayaran SET verified_by = ?, verified_at = CURRENT_TIMESTAMP WHERE booking_id = ?");
                 $stmtP->execute([current_user()['id'], $bookingId]);
                 db()->commit();
-                set_flash('success', 'Pembayaran booking ' . e($booking['kode']) . ' berhasil diverifikasi.');
+                $tipe = 'success';
+                $pesan = 'Pembayaran booking ' . e($booking['kode']) . ' berhasil diverifikasi.';
             } catch (PDOException $ex) {
                 if (db()->inTransaction()) { db()->rollBack(); }
-                set_flash('danger', 'Gagal memverifikasi pembayaran.');
+                $tipe = 'danger';
+                $pesan = 'Gagal memverifikasi pembayaran.';
             }
         }
     } elseif ($action === 'tolak') {
         $alasan = trim($_POST['alasan'] ?? '');
         if ($alasan === '') {
-            set_flash('danger', 'Alasan penolakan wajib diisi.');
+            $tipe = 'danger';
+            $pesan = 'Alasan penolakan wajib diisi.';
         } elseif ($booking['status'] !== 'menunggu_verifikasi' && $booking['status'] !== 'menunggu_pembayaran') {
-            set_flash('warning', 'Booking ini tidak dapat ditolak.');
+            $tipe = 'warning';
+            $pesan = 'Booking ini tidak dapat ditolak.';
         } else {
             try {
                 db()->beginTransaction();
@@ -76,13 +91,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     $stmtI->execute([$bookingId, $alasan]);
                 }
                 db()->commit();
-                set_flash('success', 'Pembayaran booking ' . e($booking['kode']) . ' ditolak.');
+                $tipe = 'success';
+                $pesan = 'Pembayaran booking ' . e($booking['kode']) . ' ditolak.';
             } catch (PDOException $ex) {
                 if (db()->inTransaction()) { db()->rollBack(); }
-                set_flash('danger', 'Gagal menolak pembayaran.');
+                $tipe = 'danger';
+                $pesan = 'Gagal menolak pembayaran.';
             }
         }
     }
+
+    if ($isAjax) {
+        header('Content-Type: application/json');
+        echo json_encode(['status' => $tipe, 'message' => $pesan, 'booking_id' => $bookingId, 'code' => $booking['kode']]);
+        exit;
+    }
+
+    set_flash($tipe, $pesan);
     redirect(BASE_URL . '/../admin/booking.php');
 }
 
@@ -373,7 +398,7 @@ require __DIR__ . '/../includes/header.php';
       ev.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
       var action = form.querySelector('input[name="action"]').value;
-      varBookingId = form.querySelector('input[name="booking_id"]').value;
+      var bookingId = form.querySelector('input[name="booking_id"]').value;
       var isVerifikasi = action === 'verifikasi';
 
       // Hijaukan / nonaktifkan tombol sementara
@@ -389,15 +414,13 @@ require __DIR__ . '/../includes/header.php';
         body: formData,
         headers: { 'X-Requested-With': 'XMLHttpRequest' }
       })
-      .then(function (res) { return res.text(); })
-      .then(function (html) {
-        // Deteksi flash sukses/gagal dari response HTML (redirect di-handle server, tapi kita pakai AJAX)
-        var sukses = html.includes('berhasil diverifikasi') || html.includes('berhasil ditolak');
-        var gagal = html.includes('Gagal') || html.includes('wajib diisi') || html.includes('tidak dapat');
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var sukses = data.status === 'success';
+        var gagal = data.status === 'danger' || data.status === 'warning';
 
         if (sukses) {
-          var msg = html.match(/Pembayaran booking [^<]+ (?:berhasil diverifikasi|ditolak)\./);
-          tampilkanToast(msg ? msg[0] : 'Operasi berhasil.', 'success');
+          tampilkanToast(data.message || 'Operasi berhasil.', 'success');
 
           // Tutup modal terkait
           var modal = bootstrap.Modal.getInstance(form.closest('.modal'));
@@ -439,10 +462,9 @@ require __DIR__ . '/../includes/header.php';
             }
           }
         } else if (gagal) {
-          var msg = html.match(/[^<]*(?:Gagal|wajib diisi|tidak dapat)[^<]*\./);
-          tampilkanToast(msg ? msg[0].trim() : 'Operasi gagal.', 'danger');
+          tampilkanToast(data.message || 'Operasi gagal.', data.status === 'warning' ? 'warning' : 'danger');
         } else {
-          tampilkanToast('Respons server tidak dikenali.', 'warning');
+          tampilkanToast(data.message || 'Respons server tidak dikenali.', 'warning');
         }
       })
       .catch(function () {
