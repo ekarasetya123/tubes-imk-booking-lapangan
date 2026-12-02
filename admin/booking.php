@@ -177,10 +177,8 @@ require __DIR__ . '/../includes/header.php';
 <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060; min-height: 64px;"></div>
 <style>
   /* Toast container: ruang tetap agar konten halaman tidak geser saat toast muncul/hilang */
-  .toast-container { min-height: 64px; pointer-events: none; }
+  .toast-container { min-height: 64px; }
   .toast-container .toast { pointer-events: auto; }
-  /* Saat modal tutup, jangan biarkan halaman loncat karena scrollbar muncul/hilang */
-  body.modal-open { padding-right: 0 !important; }
 </style>
 
 <nav aria-label="breadcrumb" class="mb-3">
@@ -463,6 +461,11 @@ require __DIR__ . '/../includes/header.php';
           var modal = elModal && bootstrap.Modal.getInstance(elModal);
           if (modal) {
             modal.hide();
+            // Bersihkan backdrop agar tidak ada elemen ghost yang menutupi layar.
+            elModal.addEventListener('hidden.bs.modal', function () {
+              document.querySelectorAll('.modal-backdrop').forEach(function (b) { b.remove(); });
+              document.body.classList.remove('modal-open');
+            }, { once: true });
           }
 
           // Update baris tabel tanpa reload dan tanpa highlight berkedip.
