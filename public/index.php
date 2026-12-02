@@ -36,22 +36,22 @@ require __DIR__ . '/../includes/header.php';
                 <div class="hero-foto">
                     <img src="<?php echo BASE_URL; ?>/../assets/img/foto/hero.jpg"
                          alt="Foto lapangan olahraga"
-                         class="foto-fisik foto-hero" loading="lazy"
-                         onerror="this.parentElement.innerHTML='<div class=\"foto-fallback foto-hero\" role=\"img\" aria-label=\"Foto lapangan olahraga\"><span class=\"foto-fallback-label\">Lapangan Olahraga</span></div>';">
+                         class="hero-img" loading="lazy"
+                         onerror="this.src='<?php echo BASE_URL; ?>/../assets/img/foto/futsal-default.jpg';">
                 </div>
-                <div class="mt-5">
+                <div class="mt-5 hero-info">
                     <h6 class="text-muted small mb-2">Daftar Harga Lapangan</h6>
-                    <div class="d-flex flex-wrap gap-2">
+                    <div class="chip-group">
                         <?php foreach (array_slice($lapanganAktif, 0, 3) as $l): ?>
                         <span class="chip-lapangan" style="cursor:default;" title="<?php echo e($l['nama']); ?>">
                             <span class="kotak-warna kotak-tersedia" aria-hidden="true"></span>
-                            <?php echo e($l['nama']); ?> · <?php echo rupiah($l['harga_per_jam']); ?>/jam
+                            <?php echo e($l['nama']); ?> · <span class="harga-chip"><?php echo rupiah($l['harga_per_jam']); ?></span>/jam
                         </span>
                         <?php endforeach; ?>
                     </div>
                     <div class="mt-4 pt-3 border-top">
                         <h6 class="text-muted small mb-2">Status Slot Hari Ini</h6>
-                        <div class="d-flex flex-wrap gap-2">
+                        <div class="chip-group">
                             <?php
                             $hariIni = date('Y-m-d');
                             $jamSekarang = (int)date('H');
@@ -77,7 +77,7 @@ require __DIR__ . '/../includes/header.php';
                             ?>
                             <span class="chip-lapangan" style="cursor:default;" title="<?php echo e($l['nama']); ?>">
                                 <span class="kotak-warna kotak-<?php echo $adaTersedia ? 'tersedia' : 'terisi'; ?>" aria-hidden="true"></span>
-                                <?php echo e($l['nama']); ?> · <?php echo $adaTersedia ? 'Tersedia' : 'Penuh'; ?>
+                                <?php echo e($l['nama']); ?> · <span class="status-chip"><?php echo $adaTersedia ? 'Tersedia' : 'Penuh'; ?></span>
                             </span>
                             <?php endforeach; ?>
                         </div>

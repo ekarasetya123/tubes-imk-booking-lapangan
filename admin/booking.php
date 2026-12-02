@@ -296,7 +296,7 @@ require __DIR__ . '/../includes/header.php';
             <?php if ($b['status'] === 'menunggu_verifikasi' || $b['status'] === 'menunggu_pembayaran'): ?>
             <div class="modal fade" id="modalVerifikasi<?php echo (int)$b['id']; ?>" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog">
-                    <form method="post" action="booking.php">
+                    <form method="post" action="booking.php" data-ajax>
                         <?php echo csrf_field(); ?>
                         <input type="hidden" name="action" value="verifikasi">
                         <input type="hidden" name="booking_id" value="<?php echo (int)$b['id']; ?>">
@@ -323,7 +323,7 @@ require __DIR__ . '/../includes/header.php';
             <?php if ($b['status'] === 'menunggu_verifikasi' || $b['status'] === 'menunggu_pembayaran'): ?>
             <div class="modal fade" id="modalTolak<?php echo (int)$b['id']; ?>" tabindex="-1" aria-hidden="true">
                 <div class="modal-dialog">
-                    <form method="post" action="booking.php">
+                    <form method="post" action="booking.php" data-ajax>
                         <?php echo csrf_field(); ?>
                         <input type="hidden" name="action" value="tolak">
                         <input type="hidden" name="booking_id" value="<?php echo (int)$b['id']; ?>">
@@ -393,7 +393,7 @@ require __DIR__ . '/../includes/header.php';
     el.addEventListener('hidden.bs.toast', function () { el.remove(); });
   }
 
-  document.querySelectorAll('form[action="booking.php"]').forEach(function (form) {
+  document.querySelectorAll('form[action="booking.php"][data-ajax]').forEach(function (form) {
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var btn = form.querySelector('button[type="submit"]');
