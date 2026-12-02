@@ -141,6 +141,9 @@ $active = 'booking';
 require __DIR__ . '/../includes/header.php';
 ?>
 
+<!-- Toast notifikasi hasil verifikasi/tolak (AJAX, tidak reload halaman) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060;"></div>
+
 <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<?php echo BASE_URL; ?>/../admin/dashboard.php">Dashboard</a></li>
@@ -203,7 +206,7 @@ require __DIR__ . '/../includes/header.php';
             <?php $no = ($halaman - 1) * $batas + 1; foreach ($daftarBooking as $b):
                 [$teks, $kelas, $ikon] = status_booking_label($b['status']);
             ?>
-            <tr>
+            <tr data-booking-id="<?php echo (int)$b['id']; ?>">
                 <td class="align-middle"><?php echo $no++; ?></td>
                 <td class="align-middle fw-semibold"><?php echo e($b['kode']); ?><br>
                     <span class="small text-muted"><?php echo e($b['nama_user']); ?></span></td>
@@ -338,5 +341,119 @@ require __DIR__ . '/../includes/header.php';
 <?php else: ?>
 <div class="alert alert-info">Tidak ada data booking yang cocok.</div>
 <?php endif; ?>
+
+<script>
+/* ---------- Verifikasi / Tolak via AJAX agar tidak reload halaman (tidak berkedip) ---------- */
+(function () {
+  var toastContainer = document.querySelector('.toast-container');
+  if (!toastContainer) return;
+
+  function tampilkanToast(pesan, tipo) {
+    var el = document.createElement('div');
+    el.className = 'toast align-items-center text-bg-' + (tipo === 'success' ? 'success' : tipo === 'danger' ? 'danger' : 'warning') + ' border-0';
+    el.setAttribute('role', 'alert');
+    el.setAttribute('aria-live', 'assertive');
+    el.setAttribute('aria-atomic', 'true');
+    el.innerHTML =
+      '<div class="d-flex">' +
+      '<div class="toast-body">' +
+      (tipo === 'success' ? '<i class="bi bi-check-circle-fill me-2"></i>' : '<i class="bi bi-exclamation-circle-fill me-2"></i>') +
+      pesan +
+      '</div>' +
+      '<button type="button" class="btn-close btn-close-white me-2" data-bs-dismiss="toast" aria-label="Tutup"></button>' +
+      '</div>';
+    toastContainer.appendChild(el);
+    var t = new bootstrap.Toast(el, { delay: 4000 });
+    t.show();
+    el.addEventListener('hidden.bs.toast', function () { el.remove(); });
+  }
+
+  document.querySelectorAll('form[action="booking.php"]').forEach(function (form) {
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var action = form.querySelector('input[name="action"]').value;
+      varBookingId = form.querySelector('input[name="booking_id"]').value;
+      var isVerifikasi = action === 'verifikasi';
+
+      // Hijaukan / nonaktifkan tombol sementara
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = isVerifikasi ? 'Memverifikasi...' : 'Proses...';
+      }
+
+      var formData = new FormData(form);
+
+      fetch('booking.php', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+      })
+      .then(function (res) { return res.text(); })
+      .then(function (html) {
+        // Deteksi flash sukses/gagal dari response HTML (redirect di-handle server, tapi kita pakai AJAX)
+        var sukses = html.includes('berhasil diverifikasi') || html.includes('berhasil ditolak');
+        var gagal = html.includes('Gagal') || html.includes('wajib diisi') || html.includes('tidak dapat');
+
+        if (sukses) {
+          var msg = html.match(/Pembayaran booking [^<]+ (?:berhasil diverifikasi|ditolak)\./);
+          tampilkanToast(msg ? msg[0] : 'Operasi berhasil.', 'success');
+
+          // Tutup modal terkait
+          var modal = bootstrap.Modal.getInstance(form.closest('.modal'));
+          if (modal) modal.hide();
+
+          // Update baris tabel tanpa reload
+          if (formData.get('booking_id')) {
+            var row = document.querySelector('tr[data-booking-id="' + formData.get('booking_id') + '"]');
+            if (row) {
+              var statusSel = isVerifikasi ? 'dikonfirmasi' : 'ditolak';
+              var teks = isVerifikasi ? 'Dikonfirmasi' : 'Ditolak';
+              var kelas = isVerifikasi ? 'success' : 'danger';
+              var ikon = isVerifikasi ? 'bi-check-circle' : 'bi-x-circle';
+
+              // Update badge status
+              var badge = row.querySelector('.badge-status');
+              if (badge) { badge.className = 'badge-status badge-' + kelas; badge.textContent = teks; }
+
+              // Ganti aksi: jika verified → hanya Lihat bukti (jika ada), jika ditolak → tombol hilang
+              var aksiCell = row.querySelector('td:last-child');
+              if (aksiCell) {
+                if (isVerifikasi) {
+                  aksiCell.innerHTML =
+                    '<div class="btn-group-vertical btn-group-sm d-grid w-100">' +
+                    (row.querySelector('.btn-bs-lihat') ? '' : '') +
+                    '<span class="text-success small">Sudah diverifikasi</span>' +
+                    '</div>';
+                } else {
+                  aksiCell.innerHTML =
+                    '<div class="btn-group-vertical btn-group-sm d-grid w-100">' +
+                    '<span class="text-danger small">Ditolak</span>' +
+                    '</div>';
+                }
+              }
+
+              // Highlight baris agar visibly berubah
+              row.classList.add('table-' + kelas);
+              setTimeout(function () { row.classList.remove('table-' + kelas); }, 1200);
+            }
+          }
+        } else if (gagal) {
+          var msg = html.match(/[^<]*(?:Gagal|wajib diisi|tidak dapat)[^<]*\./);
+          tampilkanToast(msg ? msg[0].trim() : 'Operasi gagal.', 'danger');
+        } else {
+          tampilkanToast('Respons server tidak dikenali.', 'warning');
+        }
+      })
+      .catch(function () {
+        tampilkanToast('Gagal menghubungi server.', 'danger');
+      })
+      .finally(function () {
+        if (btn) { btn.disabled = false; btn.textContent = isVerifikasi ? 'Ya, Verifikasi' : 'Ya, Tolak'; }
+      });
+    });
+  });
+})();
+</script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
