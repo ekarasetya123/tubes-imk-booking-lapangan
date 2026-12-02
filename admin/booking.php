@@ -174,7 +174,14 @@ require __DIR__ . '/../includes/header.php';
 ?>
 
 <!-- Toast notifikasi hasil verifikasi/tolak (AJAX, tidak reload halaman) -->
-<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060;"></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060; min-height: 64px;"></div>
+<style>
+  /* Toast container: ruang tetap agar konten halaman tidak geser saat toast muncul/hilang */
+  .toast-container { min-height: 64px; pointer-events: none; }
+  .toast-container .toast { pointer-events: auto; }
+  /* Saat modal tutup, jangan biarkan halaman loncat karena scrollbar muncul/hilang */
+  body.modal-open { padding-right: 0 !important; }
+</style>
 
 <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb">
@@ -381,8 +388,7 @@ require __DIR__ . '/../includes/header.php';
   if (!toastContainer) return;
 
   function tampilkanToast(pesan, tipo) {
-    // Hapus toast lama sebelum menambah yang baru, agar tidak menumpuk
-    // dan tidak menyebabkan layout shift (kedip) di layar.
+    // Hapus toast lama dulu agar tidak menumpuk dan konten halaman tidak geser.
     toastContainer.querySelectorAll('.toast').forEach(function (t) {
       var instance = bootstrap.Toast.getInstance(t);
       if (instance) { instance.hide(); }
@@ -390,10 +396,13 @@ require __DIR__ . '/../includes/header.php';
     });
 
     var el = document.createElement('div');
-    el.className = 'toast align-items-center text-bg-' + (tipo === 'success' ? 'success' : tipo === 'danger' ? 'danger' : 'warning') + ' border-0';
+    el.className = 'toast align-items-center text-bg-' + (tipo === 'success' ? 'success' : tipo === 'danger' ? 'danger' : 'warning') + ' border-0 shadow-sm';
     el.setAttribute('role', 'alert');
-    el.setAttribute('aria-live', 'assertive');
+    el.setAttribute('aria-live', 'polite');
     el.setAttribute('aria-atomic', 'true');
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(10px)';
+    el.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
     el.innerHTML =
       '<div class="d-flex">' +
       '<div class="toast-body">' +
@@ -403,9 +412,19 @@ require __DIR__ . '/../includes/header.php';
       '<button type="button" class="btn-close btn-close-white me-2" data-bs-dismiss="toast" aria-label="Tutup"></button>' +
       '</div>';
     toastContainer.appendChild(el);
+
+    // Muncul halus (fade-in + geser sedikit), tidak tiba-tiba menempel di layar.
+    requestAnimationFrame(function () {
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0)';
+    });
+
     var t = new bootstrap.Toast(el, { delay: 4000 });
     t.show();
-    el.addEventListener('hidden.bs.toast', function () { el.remove(); });
+    el.addEventListener('hidden.bs.toast', function () {
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 200);
+    });
   }
 
   document.querySelectorAll('form[action="booking.php"][data-ajax]').forEach(function (form) {
@@ -415,11 +434,13 @@ require __DIR__ . '/../includes/header.php';
       var action = form.querySelector('input[name="action"]').value;
       var bookingId = form.querySelector('input[name="booking_id"]').value;
       var isVerifikasi = action === 'verifikasi';
+      var teksAsli = btn ? btn.textContent : '';
 
-      // Hijaukan / nonaktifkan tombol sementara
+      // Tombol hanya menjadi "memuat" dengan teks panjang yang sama,
+      // sehingga tidak muncul-hilang tiba-tiba yang kelihatan seperti berkedip.
       if (btn) {
         btn.disabled = true;
-        btn.textContent = isVerifikasi ? 'Memverifikasi...' : 'Proses...';
+        btn.textContent = isVerifikasi ? 'Memverifikasi...' : 'Menolak...';
       }
 
       var formData = new FormData(form);
@@ -437,30 +458,31 @@ require __DIR__ . '/../includes/header.php';
         if (sukses) {
           tampilkanToast(data.message || 'Operasi berhasil.', 'success');
 
-          // Tutup modal terkait
-          var modal = bootstrap.Modal.getInstance(form.closest('.modal'));
-          if (modal) modal.hide();
+          // Tutup modal terkait halus untuk menghindari flash backdrop.
+          var elModal = form.closest('.modal');
+          var modal = elModal && bootstrap.Modal.getInstance(elModal);
+          if (modal) {
+            modal.hide();
+          }
 
-          // Update baris tabel tanpa reload
+          // Update baris tabel tanpa reload dan tanpa highlight berkedip.
           if (formData.get('booking_id')) {
             var row = document.querySelector('tr[data-booking-id="' + formData.get('booking_id') + '"]');
             if (row) {
-              var statusSel = isVerifikasi ? 'dikonfirmasi' : 'ditolak';
-              var teks = isVerifikasi ? 'Dikonfirmasi' : 'Ditolak';
               var kelas = isVerifikasi ? 'success' : 'danger';
-              var ikon = isVerifikasi ? 'bi-check-circle' : 'bi-x-circle';
+              var teks = isVerifikasi ? 'Dikonfirmasi' : 'Ditolak';
 
-              // Update badge status
               var badge = row.querySelector('.badge-status');
-              if (badge) { badge.className = 'badge-status badge-' + kelas; badge.textContent = teks; }
+              if (badge) {
+                badge.className = 'badge-status badge-' + kelas;
+                badge.textContent = teks;
+              }
 
-              // Ganti aksi: jika verified → hanya Lihat bukti (jika ada), jika ditolak → tombol hilang
               var aksiCell = row.querySelector('td:last-child');
               if (aksiCell) {
                 if (isVerifikasi) {
                   aksiCell.innerHTML =
                     '<div class="btn-group-vertical btn-group-sm d-grid w-100">' +
-                    (row.querySelector('.btn-bs-lihat') ? '' : '') +
                     '<span class="text-success small">Sudah diverifikasi</span>' +
                     '</div>';
                 } else {
@@ -470,9 +492,6 @@ require __DIR__ . '/../includes/header.php';
                     '</div>';
                 }
               }
-
-              // Baris diupdate dengan badge baru — tidak ada highlight berkedip
-              // yang menyebabkan layar terlihat kedip-kedip.
             }
           }
         } else if (gagal) {
@@ -485,11 +504,13 @@ require __DIR__ . '/../includes/header.php';
         tampilkanToast('Gagal menghubungi server.', 'danger');
       })
       .finally(function () {
-        if (btn) { btn.disabled = false; btn.textContent = isVerifikasi ? 'Ya, Verifikasi' : 'Ya, Tolak'; }
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = teksAsli;
+        }
       });
     });
   });
 })();
-</script>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>
